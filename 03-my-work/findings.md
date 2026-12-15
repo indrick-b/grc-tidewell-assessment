@@ -177,3 +177,28 @@ Each finding uses the standard audit format:
 
 ---
 
+## F-07: Some devices have not had security patches in the last 30 days.
+
+| Field | Detail |
+| --- | --- |
+| Control | TW-07 |
+| Frameworks | NIST CSF PR.PS-02, NIST 800-171 3.14.1; NIST 800-53 SI-2; SOC 2 CC7.1; ISO 27001 A.8.8; CIS 7.3-7.4 |
+| Risk rating | |
+| Status | Partially met |
+
+**Condition.** As of the assessment date (11/2/26), anything patched before 10/3/26 is more than 30 days behind. 1 of 6 servers is behind: FS01, last patched 9/14/23. 9 of 48 laptops are behind: lbrooks, acoleman, cjames, xrhodes, xmarsh, odelgado, rmarsh, mmarsh, jmercer. Partially met, because the process exists and works for most systems. The IT Manager patches servers monthly, and laptops fall behind when people don't restart them. (Server inventory, laptop inventory, IT Manager interview)
+
+**Criteria.** Security patches are applied within 30 days (NIST 800-171 3.14.1; NIST 800-53 SI-2; SOC 2 CC7.1; ISO 27001 A.8.8; CIS 7.3, 7.4).
+
+**Cause.** Laptops install updates automatically but only finish when restarted, and some people never restart. The IT Manager said, "Some people never restart, so a few are probably behind" (IT Manager interview). No one tracks which laptops are behind, and there's no policy requiring patches within a set time.
+
+**Effect.** Missing patches leave known flaws open, flaws attackers already know how to use. These laptops can reach employee personal data, billing systems, and CUI. 4 of the 9 late laptops (acoleman, xrhodes, odelgado, mmarsh) also run unsupported Windows 10 and have no encryption, which makes them the riskiest devices in the company (see F-06, F-08).
+
+**Recommendation.**
+1. This week: update the 9 laptops that are behind. (FS01 can't be patched. See F-06.)
+2. Set Windows Update to force a restart after a short grace period (for example, 3 days), so updates can't wait forever.
+3. Run a monthly report of every device more than 30 days behind, and follow up with each one.
+4. Add a patching rule to policy: security patches within 30 days, critical ones sooner. Remind staff why restarting matters in training (see F-11).
+
+—-
+
