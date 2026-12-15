@@ -68,12 +68,28 @@ Each finding uses the standard audit format:
 
 ---
 
-*(Copy the F-02 block for each new finding.)*
+## F-03: Accounts are not consistently disabled promptly when people leave or company equipment returned
 
-## Controls that are working
-
-List the controls you tested and marked **Met**, with one line of evidence each. Showing what works builds trust with leadership and auditors.
-
-| Control | Evidence |
+| Field | Detail |
 | --- | --- |
-| | |
+| Control | TW-03 |
+| Frameworks | NIST CSF PR.AA-01, NIST 800-171 3.9.2; NIST 800-53 AC-2, PS-4; SOC 2 CC6.2; ISO 27001 A.5.18, A.6.5, A.5.11; CIS 6.2, 5.3 |
+| Risk rating | |
+| Status | Not met |
+
+**Condition.** 4 of 9 terminated users are still enabled in AD (bwalsh, lpratt, jmercer, tnguyen), and none of those 4 had an IT ticket (HR terminations list, AD export). This matches the HR Director interview. Lena said she sometimes forgets the ticket and has no checklist. jmercer logged in on Sept 22, 5 weeks after his Aug 14 termination (AD export). His laptop was never returned, has BitLocker off, and may contain CUI (laptop inventory). hreyes is disabled in AD but still active in LedgerPoint, where she logged in on Mar 2, 3 days after her Feb 27 termination (LedgerPoint access list). She also still has a PayNest portal account (PayNest SOC 2 summary).
+
+**Criteria.** When someone leaves, all of their accounts are disabled promptly and company equipment is returned (NIST 800-171 3.9.2; NIST 800-53 AC-2, PS-4; SOC 2 CC6.2; ISO 27001 A.5.18, A.6.5, A.5.11; CIS 5.3, 6.2).
+
+**Cause.** There's no offboarding checklist. The HR Director said she sometimes forgets the IT ticket when there's "a lot going on that day," and that it's "mostly from memory" (HR Director interview). When IT does get a ticket, it only disables the AD account. Separate apps like LedgerPoint and PayNest have their own logins and aren't included.
+
+**Effect.** Former employees can still get into company systems and data without anyone noticing. One account was used 5 weeks after an involuntary termination. That person's unencrypted laptop may hold CUI and was never returned. If CUI on it is exposed, Tidewell may owe an incident report to the DoD and Northstar. A former finance employee could still view customer billing data. This also fails a requirement Northstar's contract depends on (NIST 800-171 3.9.2).
+
+**Recommendation.**
+1. Today: disable bwalsh, lpratt, jmercer, and tnguyen in AD and M365. Disable hreyes in LedgerPoint and PayNest.
+2. Today: ask HR and legal to recover jmercer's laptop, and review what his account accessed after Aug 14.
+3. Create an offboarding checklist that lists every system (AD, M365, VPN, LedgerPoint, PayNest) plus equipment return, signed off by HR and IT.
+4. Automate it: when HR enters a termination, an IT ticket opens automatically, and access is removed by end of day.
+5. Every month, compare the HR terminations list to active accounts in every system.
+
+---
