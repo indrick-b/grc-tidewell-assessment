@@ -150,3 +150,30 @@ Each finding uses the standard audit format:
 4. Keep a signed record of each review as audit evidence.
 
 ---
+
+## F-06: Not all systems run software the vendor still supports. 5 devices are running software that is EOSL.
+
+| Field | Detail |
+| --- | --- |
+| Control | TW-06 |
+| Frameworks | NIST CSF PR.PS-02, NIST 800-171 3.14.1; NIST 800-53 SA-22; SOC 2 CC7.1; ISO 27001 A.8.8; CIS 2.2 |
+| Risk rating | |
+| Status | Not met |
+
+**Condition.** FS01 runs Windows Server 2012 R2, which lost standard support on 10/10/2023, and even paid Extended Security Updates ended in October 2026. FS01 holds CUI, and the IT Manager confirmed it "doesn't get updates anymore." 4 laptops run Windows 10 (support ended 10/14/2025): acoleman, xrhodes, odelgado, mmarsh. Watch item: BACKUP01 runs Server 2016, which loses support 1/12/2027. (Server inventory, laptop inventory, IT Manager interview, Microsoft lifecycle pages)
+
+**Criteria.** All systems run operating systems the vendor still supports with security fixes (NIST 800-171 3.14.1; NIST 800-53 SA-22; SOC 2 CC7.1; ISO 27001 A.8.8; CIS 2.2).
+
+**Cause.** IT has known for years that FS01 needs replacing but hasn't done it. The IT Manager said, "We've been meaning to move the files off it for two years" (IT Manager interview). There's no plan, owner, or deadline for replacing old systems.
+
+**Effect.** Unsupported systems never get fixes for newly found flaws, and attackers look for exactly these systems. FS01 is the worst one to leave unprotected, because it holds all of Tidewell's shared drives, including the GovPrograms CUI folder. Tidewell can't meet NIST 800-171 3.14.1 (fix flaws on time) on a system that can't be fixed, which puts the Northstar contract at risk.
+
+**Recommendation.**
+1. Right away: limit access to FS01 to only the people who need it (see F-21), until it's replaced.
+2. Within 60 days: move the shared drives to a supported server or an approved cloud service that can hold CUI, test it, then shut FS01 down.
+3. Before Jan 12, 2027: upgrade or replace BACKUP01.
+4. Upgrade the 4 Windows 10 laptops to Windows 11, or replace them if the hardware can't run it.
+5. Track every system's end-of-support date in the inventory, with an owner, so this doesn't happen again.
+
+---
+
