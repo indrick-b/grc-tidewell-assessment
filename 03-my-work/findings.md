@@ -94,7 +94,7 @@ Each finding uses the standard audit format:
 
 ---
 
-## F-04: Some people have have admin rights that do not require them for their role.
+## F-04: Some people have admin rights that do not require them for their role.
 
 | Field | Detail |
 | --- | --- |
@@ -144,7 +144,7 @@ Each finding uses the standard audit format:
 **Effect.** Access piles up and nobody notices. That's how 4 former employees kept working accounts (F-03), one of them used 5 weeks after he was fired, and how 7 accounts kept Domain Admin rights they don't need (F-04). Without reviews, Tidewell can't prove to Northstar or Brightwater that only the right people can reach CUI and company data.
 
 **Recommendation.**
-1. This month: do a full access review of AD, M365, LedgerPoint, PayNest, and the GovPrograms CUI folder. Each manager confirms who on their team needs access. IT removes the rest. (This is the access review you'll do in Step 15.)
+1. This month: do a full access review of AD, M365, LedgerPoint, PayNest, and the GovPrograms CUI folder. Each manager confirms who on their team needs access. IT removes the rest.
 2. Review admin accounts every quarter and all users once a year.
 3. Make the IT Manager the owner, with the GRC Analyst tracking completion.
 4. Keep a signed record of each review as audit evidence.
