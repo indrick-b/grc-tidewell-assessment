@@ -42,24 +42,29 @@ Each finding uses the standard audit format:
 
 ---
 
-## F-02: *(your turn)*
+## F-02: Most accounts don't have MFA
 
 | Field | Detail |
 | --- | --- |
-| Control | |
-| Frameworks | |
+| Control | TW-02 |
+| Frameworks | NIST 800-171 3.5.3; NIST 800-53 IA-2(1), IA-2(2); SOC 2 CC6.1; ISO 27001 A.8.5; CIS 6.3–6.5 |
 | Risk rating | |
-| Status | |
+| Status | Not met |
 
-**Condition.**
+**Condition.** 62 of 69 enabled M365 accounts (90%) have MFA turned off. Only 7 have it on: kdoyle, acoleman, mhale, pnatarajan, lbrooks, cjames, and the shared admin account (M365 MFA report). This matches the IT Manager interview: Kevin turned on MFA for leadership only. The msp_tech account (Bayside IT Partners), a Global Administrator, has MFA off. The VPN is password-only (IT Manager interview).
 
-**Criteria.**
+**Criteria.** MFA is required for all users on email, remote access (VPN), and admin accounts (NIST 800-171 3.5.3; NIST 800-53 IA-2(1), IA-2(2); SOC 2 CC6.1; ISO 27001 A.8.5; CIS 6.3–6.5). Harborline Mutual requires MFA on all email, remote access, and admin accounts by January 15, 2027 (insurance renewal letter).
 
-**Cause.**
+**Cause.** The IT Manager turned MFA on only for leadership and didn't roll it out to everyone, because he was worried about help desk calls. The VPN was never set up for MFA (IT Manager interview).
 
-**Effect.**
+**Effect.** In September, Dana typed her password into a fake login page. With MFA, the attacker would very likely have needed a second step they didn't have. Without it, the password alone was enough, and Tidewell lost $48,500. The same risk applies to the other 61 accounts without MFA, including msp_tech, a Global Administrator. If MFA isn't in place by January 15, Tidewell's cyber insurance is at risk.
 
 **Recommendation.**
+
+1. Turn on MFA for all admin accounts first, including msp_tech and the shared admin account.
+2. Then Finance and Government Programs (they handle money and CUI), then everyone else.
+3. Require MFA on the VPN.
+4. Finish by January 15 to meet the insurer's deadline. Give the help desk a short guide to cut down calls.
 
 ---
 
