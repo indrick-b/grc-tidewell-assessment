@@ -93,3 +93,35 @@ Each finding uses the standard audit format:
 5. Every month, compare the HR terminations list to active accounts in every system.
 
 ---
+
+## F-04: Some people have have admin rights that do not require them for their role.
+
+| Field | Detail |
+| --- | --- |
+| Control | TW-04 |
+| Frameworks | NIST CSF PR.AA-05, NIST 800-171 3.1.5, 3.5.1; NIST 800-53 AC-2, AC-6, IA-2; SOC 2 CC6.3; ISO 27001 A.5.16, A.8.2; CIS 5.4 |
+| Risk rating | |
+| Status | Not met |
+
+**Condition.** 9 Domain Admins, but only 2 need it for their jobs: kdoyle and acoleman (Domain Admins export). This matches the IT Manager interview ("Me and Andre, obviously"). Problems:
+- Shared accounts. admin is used by everyone, and its password is on a sticky note in the server closet (IT Manager interview). msp_tech is one Bayside vendor account. tempuser is shared, last logged in Dec 2025, and its password never expires. You can't tell who did what with any of these.
+- People who shouldn't have it. bwalsh was terminated Mar 20 and is still enabled. mhale and rkhan don't need admin for their jobs (IT Manager interview).
+- Service account. svc_sql only needs rights on the database server, not the whole domain.
+
+(Sources: Domain Admins export, AD export, IT Manager interview.)
+
+**Criteria.** Admin rights are limited to people whose jobs need them, and every admin uses their own named account, not a shared one (NIST 800-171 3.1.5, 3.5.1; NIST 800-53 AC-2, AC-6, IA-2; SOC 2 CC6.3; ISO 27001 A.5.16, A.8.2; CIS 5.4).
+
+**Cause.** Admin rights were given out on request or for one-time tasks, like the CEO asking for it and the Sales Director installing software once, and they were never taken back. The IT Manager said, "We've never really gone back and cleaned it up" (IT Manager interview). There is no regular access review (see F-05). Shared accounts are used because they're convenient: one password for emergencies, and one login for all of Bayside's technicians.
+
+**Effect.** A Domain Admin can open every file, including CUI, create accounts, turn off security tools, and push ransomware to every computer. If an attacker gets any one of the 9 admin passwords, they control the whole network. One password is on a sticky note, and several admin accounts have no MFA (see F-02). With shared accounts, Tidewell can't tell who did what, which breaks NIST 800-171 3.5.1, a requirement in the Northstar contract.
+
+**Recommendation.**
+1. Today: disable bwalsh (terminated Mar 20). Remove admin rights from mhale and rkhan. IT will install software for Sales when needed.
+2. Today: change the shared admin password, take down the sticky note, and lock it in a password vault as an emergency-only ("break-glass") account.
+3. Disable tempuser. Replace msp_tech with a named account for each Bayside technician, each with MFA.
+4. Give svc_sql only the rights it needs on the database server.
+5. Give kdoyle and acoleman separate admin accounts for admin work, and use their regular accounts for email and web.
+6. Review the Domain Admins group every quarter (see F-05).
+
+---
