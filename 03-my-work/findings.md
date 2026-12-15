@@ -125,3 +125,28 @@ Each finding uses the standard audit format:
 6. Review the Domain Admins group every quarter (see F-05).
 
 ---
+
+## F-05: User access is not reviewed on schedule.
+
+| Field | Detail |
+| --- | --- |
+| Control | TW-05 |
+| Frameworks | NIST CSF PR.AA-05, NIST 800-171 3.1.1; NIST 800-53 AC-2; SOC 2 CC6.3; ISO 27001 A.5.18; CIS 5.1, 5.3 |
+| Risk rating | |
+| Status | Not met |
+
+**Condition.** There's no record of a formal access review. The IT Manager said the last one was "maybe 2023" and that there's no schedule for it (IT Manager interview).
+
+**Criteria.** User access is reviewed at least once a year, and admin access at least every quarter (NIST 800-171 3.1.1; NIST 800-53 AC-2; SOC 2 CC6.3; ISO 27001 A.5.18; CIS 5.1, 5.3).
+
+**Cause.** No one is assigned to do access reviews, and there's no schedule. None of Tidewell's policies require one.
+
+**Effect.** Access piles up and nobody notices. That's how 4 former employees kept working accounts (F-03), one of them used 5 weeks after he was fired, and how 7 accounts kept Domain Admin rights they don't need (F-04). Without reviews, Tidewell can't prove to Northstar or Brightwater that only the right people can reach CUI and company data.
+
+**Recommendation.**
+1. This month: do a full access review of AD, M365, LedgerPoint, PayNest, and the GovPrograms CUI folder. Each manager confirms who on their team needs access. IT removes the rest. (This is the access review you'll do in Step 15.)
+2. Review admin accounts every quarter and all users once a year.
+3. Make the IT Manager the owner, with the GRC Analyst tracking completion.
+4. Keep a signed record of each review as audit evidence.
+
+---
