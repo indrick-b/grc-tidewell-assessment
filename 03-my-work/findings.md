@@ -332,7 +332,7 @@ Each finding uses the standard audit format:
 
 —--
 
-## F-13: Incidents are documented and reported to everyone who must be told (DFARS: 72 hours)
+## F-13: Incidents are not documented or reported to everyone who must be told (DFARS: 72 hours)
 
 | Field | Detail |
 | --- | --- |
@@ -357,5 +357,30 @@ Each finding uses the standard audit format:
 5. Stop keeping manifests in email inboxes. Move them to the approved CUI location (see F-09).
 
 —--
+
+## F-14: Security logs are not kept long enough or reviewed regularly
+
+| Field | Detail |
+| --- | --- |
+| Control | TW-14 |
+| Frameworks | NIST CSF DE.AE.02; NIST 800-53 AU-6, AU-11; NIST 800-171 3.3.1, 3.3.5; SOC 2 CC7.2; ISO 27001 A.8.15, A.8.16; CIS 8.2, 8.10, 8.11 |
+| Risk rating | |
+| Status | Not met |
+
+**Condition.** Security logs on the domain controller are kept for about 30 days and only reviewed "unless something breaks." There is no SIEM (IT Manager interview). 30 days is below the 90-day minimum in CIS Controls 8.10. Domain controller logs from the September 8 attack would have rolled over by early October, before this assessment.
+
+**Criteria.** Security logs are kept long enough and reviewed regularly (NIST CSF RS.DE.AE.02; NIST 800-53 AU-6, AU-11; NIST 800-171 3.3.1, 3.3.5; SOC 2 CC7.2; ISO 27001 A.8.15, A.8.16; CIS 8.2, 8.10, 8.11).
+
+**Cause.** Windows was left on its default setting, which keeps about 30 days of logs. There's no SIEM to collect and watch logs, and no one is assigned to review them. The IT Manager said, "Nobody reviews them unless something breaks. We don't have a SIEM" (IT Manager interview).
+
+**Effect.** Attacks go unnoticed. In September, the attacker had access for 8 days, and it was a customer's phone call, not a log alert, that ended it. Domain controller logs from the September attack had already been deleted by early October, so that evidence is gone. NIST 800-171 3.3.1 requires keeping logs long enough to investigate, and DFARS requires keeping incident evidence for 90 days after reporting. Tidewell can't meet either.
+
+**Recommendation.**
+1. This week: increase log retention to at least 90 days (CIS 8.10).
+2. Send domain controller and Microsoft 365 logs to a SIEM (such as Splunk) that alerts on warning signs, like sign-ins from other countries, many failed logins, new inbox rules, and admin account changes.
+3. Name an owner who reviews alerts every business day.
+4. When an incident happens, save all related logs for at least 90 days, as DFARS requires (add this to the incident response plan, F-12).
+
+---
 
 
