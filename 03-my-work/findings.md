@@ -250,6 +250,30 @@ Each finding uses the standard audit format:
 3. Block personal cloud storage on company devices.
 4. Remind staff of rule #2 in the acceptable use policy, and explain the approved option in training (see F-11).
 
-—
+---
 
+## F-10: Backups are monitored, kept in a separate location, and test-restored at least once a year
 
+| Field | Detail |
+| --- | --- |
+| Control | TW-10 |
+| Frameworks | NIST CSF PR.DS-11, NIST 800-53 CP-9, CP-9(1); NIST 800-171 3.8.9; SOC 2 A1.2, A1.3; ISO 27001 A.8.13; CIS 11.2, 11.4, 11.5 |
+| Risk rating | |
+| Status | Not met |
+
+**Condition.** FS01, SQL01, and APP01 back up every night to BACKUP01, which sits in the same server closet as the servers it protects (server inventory). No offsite copy exists (backup job log). FS01's backup failed 3 times in October (Oct 7, 8, and 23), and no IT ticket was opened. Failure emails go to a folder that the IT Manager doesn't always read, and he has never tested restoring from a backup (IT Manager interview).
+
+**Criteria.** Backups are monitored, kept in a separate location, and test-restored at least once a year(NIST CSF PR.DS-11, NIST 800-53 CP-9, CP-9(1); NIST 800-171 3.8.9; SOC 2 A1.2, A1.3; ISO 27001 A.8.13; CIS 11.2, 11.4, 11.5).
+
+**Cause.** No one is responsible for checking backups, and no policy requires it. Failure alerts go to an email folder the IT Manager doesn't always read, and restores have never been tested. As he put it, "I assume it works" (IT Manager interview).
+
+**Effect.** A fire, flood, or ransomware attack in the server closet could destroy the servers and their only backup at the same time. Because BACKUP01 is on the same network, ransomware could lock it along with everything else. Failed backups go unnoticed, so FS01, which holds CUI and all the shared drives, is missing at least 3 nights of backups from October. Since restores have never been tested, Tidewell doesn't know whether it could recover at all. Harborline requires backups kept offline or in a separate location and tested yearly (insurance renewal letter, requirement #5), and Tidewell meets neither part.
+
+**Recommendation.**
+1. Today: re-run FS01's failed backup, then test restoring a few files to prove the backups work.
+2. This month: keep a copy of the backups offsite or offline (for example, an approved cloud backup service), so a single event can't wipe everything out.
+3. Set backup failures to automatically open an IT ticket, so none get missed.
+4. Test a full restore at least once a year, and file the result as evidence for the insurer.
+5. Write a short backup policy: what gets backed up, where copies are kept, who checks failures, and how often restores are tested.
+
+---
