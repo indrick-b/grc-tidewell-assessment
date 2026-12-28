@@ -336,7 +336,7 @@ Each finding uses the standard audit format:
 
 | Field | Detail |
 | --- | --- |
-| Control | TW-12 |
+| Control | TW-13 |
 | Frameworks | NIST CSF RS.CO.02; NIST 800-53 IR-6; NIST 800-171 3.6.2; SOC 2 CC2.3; ISO 27001 A.6.8, A.5.26, A.5.31; CIS 17.2, 17.3 |
 | Risk rating | |
 | Status | Not met |
