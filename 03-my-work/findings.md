@@ -227,3 +227,29 @@ Each finding uses the standard audit format:
 
 ---
 
+## F-09: CUI and company data are stored and shared on unapproved systems (Dropbox)
+
+| Field | Detail |
+| --- | --- |
+| Control | TW-09 |
+| Frameworks | NIST CSF PR.DS-01, NIST 800-171 3.1.20, 3.1.19; NIST 800-53 AC-3, AC-20; SOC 2 C1.1; ISO 27001 A.5.10, A.5.14; CIS 3.1, 3.3 |
+| Risk rating | |
+| Status | Not met |
+
+**Condition.** Staff share CUI manifests with Northstar through personal Dropbox accounts, because Tidewell doesn't have a company account (Government Programs interview). This breaks rule #2 of Tidewell's own acceptable use policy, which bans personal cloud storage such as Dropbox for company data (Acceptable Use Policy, 2021). The vendor list shows no contract with Dropbox and no IT approval (vendor list).
+
+**Criteria.** CUI and company data are stored and shared only on approved systems (no personal cloud accounts)(NIST CSF PR.DS-01, NIST 800-171 3.1.20, 3.1.19; NIST 800-53 AC-3, AC-20; SOC 2 C1.1; ISO 27001 A.5.10, A.5.14; CIS 3.1, 3.3).
+
+**Cause.** Tidewell has no company-approved way to share large files with Northstar, so staff use whatever is easiest. The Government Programs Manager said, "A few of us use our personal Dropbox accounts because the company doesn't have one" (Government Programs interview). The acceptable use policy bans this, but no approved option was ever provided.
+
+**Effect.** CUI sits in personal accounts Tidewell doesn't control. Tidewell can't require MFA on them, can't see who opens the files, and has no logs. When employees leave, disabling their work account (see F-03) doesn't remove CUI from their personal Dropbox. DFARS 7012 requires cloud services that store CUI to meet the FedRAMP Moderate security standard, and personal Dropbox accounts aren't approved for that, which puts the Northstar contract at risk.
+
+**Recommendation.**
+1. This month: set up a company-owned file-sharing service approved for CUI (meets FedRAMP Moderate, with MFA and access logs), and agree with Northstar on how to exchange manifests through it.
+2. Move all CUI out of personal Dropbox accounts into the approved service, and have each person confirm in writing that they've deleted their copies.
+3. Block personal cloud storage on company devices.
+4. Remind staff of rule #2 in the acceptable use policy, and explain the approved option in training (see F-11).
+
+—
+
+
