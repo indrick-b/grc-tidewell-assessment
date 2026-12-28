@@ -252,7 +252,7 @@ Each finding uses the standard audit format:
 
 ---
 
-## F-10: Backups are monitored, kept in a separate location, and test-restored at least once a year
+## F-10: Backups are not monitored, kept in a separate location, tested or restored
 
 | Field | Detail |
 | --- | --- |
@@ -277,3 +277,30 @@ Each finding uses the standard audit format:
 5. Write a short backup policy: what gets backed up, where copies are kept, who checks failures, and how often restores are tested.
 
 ---
+
+## F-11: Not all employees complete security awareness training every year and not all CUI handlers complete CUI training
+
+| Field | Detail |
+| --- | --- |
+| Control | TW-11 |
+| Frameworks | NIST CSF PR.AT-01, NIST 800-53 AT-2; NIST 800-171 3.2.1, 3.2.2; SOC 2 CC2.2; ISO 27001 A.6.3; CIS 14.1, 14.2 |
+| Risk rating | |
+| Status | Not met |
+
+**Condition.** 39 of 62 employees (63%) completed annual security awareness training. Of the 25 employees who handle CUI, only 7 (28%) completed the CUI module, which is optional (training completion report). The HR Director sent one reminder and didn't follow up with people who hadn't finished (HR Director interview). Dana, who entered her password into the fake login page in September, never finished the training and said "Nobody ever showed me what a fake page looks like" (AP Clerk interview).
+
+**Criteria.** All employees complete security awareness training every year; CUI handlers also complete CUI training (NIST CSF PR.AT-01, NIST 800-53 AT-2; NIST 800-171 3.2.1, 3.2.2; SOC 2 CC2.2; ISO 27001 A.6.3; CIS 14.1, 14.2).
+
+**Cause.** There's no deadline and no follow-up. The HR Director sent one reminder and didn't follow up with people who hadn't finished (HR Director interview). The CUI module is optional, so most CUI handlers skipped it.
+
+**Effect.** Staff who haven't been trained may not recognize a fake login page, which is how the September attack began. The employee who entered her password had never finished the training and said, "Nobody ever showed me what a fake page looks like" (AP Clerk interview). NIST 800-171 3.2.2 requires CUI training for anyone who handles CUI, so 72% of CUI handlers being untrained puts the Northstar contract at risk. Harborline also requires yearly training, including phishing, for all employees (insurance renewal letter, requirement #6).
+
+**Recommendation.**
+1. This week: make the CUI module required for everyone in Operations and Government Programs.
+2. Set a hard due date (30 days), with weekly reminders. Managers follow up with anyone not done by the deadline.
+3. Run short phishing practice tests every quarter, and give extra training to anyone who clicks.
+4. HR tracks completion and reports it to leadership each quarter. Keep the records as evidence for the insurer and Northstar.
+
+—--
+
+
