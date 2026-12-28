@@ -332,4 +332,30 @@ Each finding uses the standard audit format:
 
 —--
 
+## F-13: Incidents are documented and reported to everyone who must be told (DFARS: 72 hours)
+
+| Field | Detail |
+| --- | --- |
+| Control | TW-12 |
+| Frameworks | NIST CSF RS.CO.02; NIST 800-53 IR-6; NIST 800-171 3.6.2; SOC 2 CC2.3; ISO 27001 A.6.8, A.5.26, A.5.31; CIS 17.2, 17.3 |
+| Risk rating | |
+| Status | Not met |
+
+**Condition.** DFARS 7012 requires reporting cyber incidents that affect CUI to the DoD and Northstar within 72 hours of discovery (Northstar letter). The incident was discovered 9/16/26, so a report would have been due by 9/19/26. As of the assessment date (11/2/26), nothing has been reported. Dana's inbox held Northstar invoices with manifests attached (AP Clerk interview), but nobody checked whether the attacker reached them (the-incident.md). The Government Programs Manager was never told the incident might need reporting (Government Programs interview).
+
+**Criteria.** Incidents are documented and reported to everyone who must be told (DFARS: 72 hours) (NIST CSF RS.CO.02; NIST 800-53 IR-6; NIST 800-171 3.6.2; SOC 2 CC2.3; ISO 27001 A.6.8, A.5.26, A.5.31; CIS 17.2, 17.3).
+
+**Cause.** The people involved didn't know about the 72-hour DFARS rule. The Government Programs Manager said, "Nobody told me it was something we had to report" (Government Programs interview). There was also no working incident response plan to tell anyone to check for CUI or report it (see F-12).
+
+**Effect.** 47 days passed between discovery and this assessment, and nobody has determined whether the attacker reached CUI or reported anything. Missing a DFARS reporting deadline puts the Northstar contract at risk, and that contract is about 30% of Tidewell's revenue. DFARS also requires keeping logs and evidence for 90 days after a report. Because security logs are only kept for 30 days (see F-14), some of that evidence may already be gone.. 
+
+**Recommendation.**
+1. This week: review the Microsoft 365 sign-in and audit log to determine whether the attacker opened any emails with CUI. Involve legal, and if CUI was reached, report to the DoD and Northstar right away, explaining why the report is late.
+2. Get the DoD-approved certificate needed to report through DIBNet now, so a future report isn't delayed.
+3. Add DFARS, Florida, and insurer reporting steps and deadlines to the new incident response plan (see F-12).
+4. Train everyone who handles CUI on the 72-hour rule and who to tell (see F-11).
+5. Stop keeping manifests in email inboxes. Move them to the approved CUI location (see F-09).
+
+—--
+
 
