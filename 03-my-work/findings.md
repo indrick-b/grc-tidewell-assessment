@@ -383,4 +383,31 @@ Each finding uses the standard audit format:
 
 ---
 
+## F-15: Vendors with access to sensitive data are not reviewed for security before or during the contract
+
+| Field | Detail |
+| --- | --- |
+| Control | TW-15 |
+| Frameworks | NIST CSF GV.SC-07; NIST 800-53 SA-9, SA-6; SOC 2 CC9.2; ISO 27001 A.5.19, A.5.20, A.5.22; CIS 15.1, 15.4, 15.5 |
+| Risk rating | |
+| Status | Not met |
+
+**Condition.** 3 of 6 vendors have never had a security review: Bayside (Domain Admin and Global Admin access), PayNest (employee SSNs and bank accounts), and Dropbox (personal accounts with no contract or IT approval). The other 3 were last reviewed in 2021–2024, so none in the past year. RouteLine handles defense shipment data, and its SOC 2 report expired in 2024 (vendor list). The CFO said vendors are chosen on price and references, and "We don't ask vendors security questions" (CFO interview).
+
+**Criteria.** Vendors with access to sensitive data are reviewed for security before and during the contract (NIST CSF GV.SC-07; NIST 800-53 SA-9, SA-6; SOC 2 CC9.2; ISO 27001 A.5.19, A.5.20, A.5.22; CIS 15.1, 15.4, 15.5). 
+
+**Cause.** There is no security review policy, procedure, or process for picking, vetting, or managing access for vendors. The CFO said vendors are chosen on price and references, and "We don't ask vendors security questions" (CFO interview). Decisions are made based on cost rather than IT approval.
+
+**Effect.** A vendor's breach becomes Tidewell's breach. Bayside has Domain Admin and Global Admin access, so if Bayside is compromised, an attacker would effectively control Tidewell's network. PayNest holds every employee's SSN and bank account, and under Florida law, Tidewell would still have to notify employees if PayNest is breached. DFARS 7012 must be passed down to any vendor that handles CUI, and no one has checked whether Bayside or RouteLine can meet it, which puts the Northstar contract at risk.
+
+**Recommendation.**
+1. This month: review the two highest-risk vendors first, Bayside and PayNest. Send a security questionnaire and request a current SOC 2 report from each.
+2. Rank all vendors by risk (what data they can see and what they can access). Review critical vendors every year and others less often.
+3. Work with legal and procurement to add security terms to contracts: how fast a vendor must report an incident, a right to audit, and DFARS 7012 requirements for any vendor that touches CUI.
+4. Require a security review and IT approval before any new vendor is hired.
+5. Replace personal Dropbox with an approved service (see F-09).
+
+—--
+
+
 
