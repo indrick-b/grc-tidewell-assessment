@@ -252,7 +252,7 @@ Each finding uses the standard audit format:
 
 ---
 
-## F-10: Backups are not monitored, kept in a separate location, tested or restored
+## F-10: Backups are untested, kept in the same room, and failures go unnoticed.
 
 | Field | Detail |
 | --- | --- |
@@ -300,6 +300,35 @@ Each finding uses the standard audit format:
 2. Set a hard due date (30 days), with weekly reminders. Managers follow up with anyone not done by the deadline.
 3. Run short phishing practice tests every quarter, and give extra training to anyone who clicks.
 4. HR tracks completion and reports it to leadership each quarter. Keep the records as evidence for the insurer and Northstar.
+
+—--
+
+## F-12: A current incident response plan exists, is reviewed yearly, and is tested
+
+| Field | Detail |
+| --- | --- |
+| Control | TW-12 |
+| Frameworks | NIST CSF ID.IM-04; NIST 800-53 IR-3, IR-8; NIST 800-171 3.6.1, 3.6.3; SOC 2 CC7.4; ISO 27001 A.5.24, A.5.26; CIS 17.4, 17.7 |
+| Risk rating | |
+| Status | Not met |
+
+**Condition.** Tidewell's Incident Response Plan was written in February 2019 by R. Sutter, the former IT Manager, and has never been reviewed or tested. Its first contact is R. Sutter, who left in 2019, and its backup is "the office manager," a role not listed in the company profile (Incident Response Plan; company profile). The plan wasn't used during the September 2026 phishing incident (the-incident.md).
+
+**Criteria.** A current incident response plan exists, is reviewed yearly, and is tested (NIST CSF ID.IM-04; NIST 800-53 IR-3, IR-8; NIST 800-171 3.6.1, 3.6.3; SOC 2 CC7.4; ISO 27001 A.5.24, A.5.26; CIS 17.4, 17.7).
+
+**Cause.** When the former IT Manager left in 2019, no one took ownership of the plan. There's no schedule to review or test it (see F-16).
+
+**Effect.** When the September phishing attack happened, there was no working plan to follow. The 2019 plan only covers "a virus, a hacked computer, or a lost laptop," so it doesn't address a stolen password or payment fraud. Its first contact left in 2019, and its backup is a role Tidewell doesn't have. As a result, key steps were missed: the attacker had access for 8 days, nobody checked whether CUI was exposed, and Northstar was never notified (see F-13). Without a clear plan, a newer team member wouldn't know what to do or who to call.
+
+**Recommendation.**
+1. This month: replace the 2019 plan with a new one (draft: incident-response-plan-v2.md) that includes:
+    * incident types, including phishing and payment fraud
+    * current contacts, with a backup for each role
+    * notification deadlines: DoD and Northstar within 72 hours, Florida within 30 days, and the insurer
+    * steps that follow a standard lifecycle (NIST SP 800-61 or SANS 6 steps)
+2. Name the IT Manager as the plan's owner.
+3. Run a practice drill (tabletop exercise) once a year with IT, leadership, HR, and Government Programs.
+4. Review the plan every year and after every real incident.
 
 —--
 
