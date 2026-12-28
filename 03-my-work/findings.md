@@ -200,5 +200,30 @@ Each finding uses the standard audit format:
 3. Run a monthly report of every device more than 30 days behind, and follow up with each one.
 4. Add a patching rule to policy: security patches within 30 days, critical ones sooner. Remind staff why restarting matters in training (see F-11).
 
-—-
+---
+
+## F-08: All laptops are not encrypted, including ones that may hold CUI.
+
+| Field | Detail |
+| --- | --- |
+| Control | TW-08 |
+| Frameworks | NIST CSF PR.DS-01, NIST 800-171 3.13.16, 3.1.19; NIST 800-53 SC-28, AC-19(5); SOC 2 CC6.1; ISO 27001 A.8.1, A.8.24; CIS 3.6 |
+| Risk rating | |
+| Status | Not met |
+
+**Condition.** 11 of 48 laptops have BitLocker off (laptop inventory). 4 are in Operations, where staff keep CUI on their laptops (Government Programs interview): xmarsh, bjoyce, odelgado, and jmercer. jmercer's laptop was never returned. The other 7 are rmarsh, mmarsh (Sales), lbrooks, jnash (HR, which handles employee personal data), xrhodes (Finance), cjames (Executive), and acoleman (IT).
+
+**Criteria.** All laptops are encrypted, especially any that may hold CUI (NIST 800-171 3.13.16, 3.1.19; NIST 800-53 SC-28, AC-19(5); SOC 2 CC6.1; ISO 27001 A.8.1, A.8.24; CIS 3.6).
+
+**Cause.** BitLocker is only turned on when a laptop is first set up, and older laptops were set up before that started. The IT Manager said, "New ones get BitLocker turned on. Some older ones were set up before we started doing that. I'd have to check the inventory" (IT Manager interview). No one tracks which laptops are encrypted, and no policy requires it.
+
+**Effect.** If an unencrypted laptop is lost or stolen, anyone who has it can read every file on it. That is already a real risk: jmercer's laptop was never returned, isn't encrypted, and may hold CUI, which could mean a report to the DoD and Northstar (see F-03, F-13). Two HR laptops hold employee personal data. Under Florida's breach law, encrypted data generally isn't treated as a breach, so encryption could decide whether Tidewell has to notify employees.
+
+**Recommendation.**
+1. This week: turn on BitLocker for the 10 unencrypted laptops Tidewell still has, starting with the Operations laptops (xmarsh, bjoyce, odelgado).
+2. Recover jmercer's laptop (see F-03).
+3. Require encryption in policy for every laptop, as part of the joiner-mover-leaver (JML) process: turned on before a laptop is handed out, and checked when it's returned.
+4. Run a monthly report of any laptop without encryption, and fix it right away.
+
+---
 
