@@ -458,3 +458,28 @@ Each finding uses the standard audit format:
 4. Make one person responsible for tracking every customer security requirement and its deadline, and review them every quarter.
 
 ---
+
+## F-18: Known security gaps are not tracked in a Plan of Action and Milestones (POA&M) or risk register
+
+| Field | Detail |
+| --- | --- |
+| Control | TW-18 |
+| Frameworks | NIST CSF ID.RA-06, NIST 800-53 CA-5; NIST 800-171 3.12.2; SOC 2 CC4.2; ISO 27001 Clause 6.1.3, 10.2; CIS 7.2 |
+| Risk rating | |
+| Status | Not met |
+
+**Condition.** Tidewell has no POA&M or risk register. The Government Programs Manager said there's no list of open security gaps for the Northstar contract (Government Programs interview). The CFO confirmed there's no risk register or list of known risks, and said "That's part of why we hired you" (CFO interview). Northstar requires a POA&M by February 1, 2027 (Northstar letter).
+
+**Criteria.** Known security gaps are tracked in a Plan of Action and Milestones (POA&M) or risk register (NIST CSF ID.RA-06, NIST 800-53 CA-5; NIST 800-171 3.12.2; SOC 2 CC4.2; ISO 27001 Clause 6.1.3, 10.2; CIS 7.2 ). 
+
+**Cause.** No one was responsible for tracking known risks, so they were never written down. Known problems lived in people's heads. The CFO said a risk register is "part of why we hired you" (CFO interview).
+
+**Effect.** Problems that everyone knows about don't get fixed, because nothing gives them an owner or a deadline. The IT Manager has been "meaning to move the files off" FS01 for two years (F-06), and admin access was "never really" cleaned up (F-04). Without a ranked list of risks, leadership can't decide "what gives us the most protection for the money," as the CFO asked. NIST 800-171 3.12.2 requires plans to fix known gaps, and Northstar expects a POA&M by February 1, 2027.
+
+**Recommendation.**
+1. By January 15, 2027: the GRC Analyst builds the risk register and POA&M from the 22 findings in this report, with an owner, steps, due date, and status for each.
+2. The GRC Analyst updates the POA&M every month, and leadership reviews it every quarter.
+3. Send the POA&M to Northstar with the SSP before February 1 (see F-17).
+4. Add every new risk found (from audits, incidents, or vendor reviews) to the register as it comes up.
+
+---
