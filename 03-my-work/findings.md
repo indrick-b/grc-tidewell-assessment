@@ -303,7 +303,7 @@ Each finding uses the standard audit format:
 
 ---
 
-## F-12:  The incident response plan is from 2019, has never been tested, and names someone who left
+## F-12: The incident response plan is from 2019, has never been tested, and names someone who left
 
 | Field | Detail |
 | --- | --- |
