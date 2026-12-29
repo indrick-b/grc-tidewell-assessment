@@ -509,3 +509,29 @@ Each finding uses the standard audit format:
 
 ---
 
+## F-20: One person can change a vendor's bank account and pay that vendor alone.
+
+| Field | Detail |
+| --- | --- |
+| Control | TW-24 |
+| Frameworks | NIST CSF PR.AA-05; NIST 800-53 AC-5; NIST 800-171 3.1.4; SOC 2 CC5.1; ISO 27001 A.5.3 |
+| Risk rating | |
+| Status | Not met |
+
+**Condition.** One person can change a vendor's bank account and pay that vendor with no one else checking. Dana can create vendors, change bank details, and enter, approve, and release payments up to $10,000 on her own. kdoyle and the shared bayside_support account can do all of it with no limit (LedgerPoint access list). Dana said bank changes are accepted by email with no callback, and her LedgerPoint password is the same as her email password, with no MFA (AP Clerk interview). On Oct 14, SecureShred's bank account was changed after an email from billing@secureshred-tampa.example, but the contract lists billing@secureshredtampa.example. The change wasn't verified by phone, and Dana both entered and approved it. The next payment, $2,180, is due Nov 14 (vendor bank change log, vendor list).
+
+**Criteria.** No single person can both change vendor bank details and approve or release payments (separation of duties), and bank changes are verified by calling a known phone number (NIST CSF PR.AA-05; NIST 800-53 AC-5; NIST 800-171 3.1.4; SOC 2 CC5.1; ISO 27001 A.5.3)
+
+**Cause.** Dana's LedgerPoint role was set up to do every step, so she can approve and release her own payments up to $10,000. Nothing requires a phone callback for bank changes. Dana said, "If it's a big vendor, I sometimes call them, but there's no rule that says I have to" (AP Clerk interview). No one reviews LedgerPoint access (see F-05).
+
+**Effect.** Anyone who gets into one of these accounts can change where a vendor's money goes and send the payment, with no one else checking. Dana's account has no MFA and shares her email password, which was already stolen once in September (see F-02). The SecureShred change shows the risk may be happening now: it came from a look-alike email domain, wasn't verified, and was entered and approved by the same person. If it's fraud, the $2,180 payment due Nov 14 goes to an attacker, the same kind of fake-email fraud that cost Tidewell $48,500 in September.
+
+**Recommendation.**
+1. Today: hold the Nov 14 SecureShred payment. Call SecureShred at the phone number on the contract to confirm whether the bank change is real. If it isn't, reverse it and treat it as an incident (see F-12).
+2. This month: split duties in LedgerPoint. The person who changes vendor bank details can't also approve or release payments, and every payment needs a second approver.
+3. Require a phone callback, using a number already on file, for every vendor bank change.
+4. Remove the shared bayside_support account and kdoyle's payment rights.
+5. Turn on MFA for all LedgerPoint users, with no shared passwords (see F-02).
+
+---
+
