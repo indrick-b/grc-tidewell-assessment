@@ -535,3 +535,29 @@ Each finding uses the standard audit format:
 
 ---
 
+## F-21: Access to CUI folders is not limited to the people whose jobs need it
+
+| Field | Detail |
+| --- | --- |
+| Control | TW-25 |
+| Frameworks | NIST CSF PR.AA-05; NIST 800-53 AC-3, AC-6; NIST 800-171 3.1.1, 3.1.2, 3.1.5; SOC 2 CC6.3; ISO 27001 A.5.15, A.8.3; CIS 3.3, 6.8 |
+| Risk rating |  |
+| Status | Not met |
+
+**Condition.** Far more people can open the CUI folder than need to. Only the 5 current Government Programs employees, and possibly some Operations staff, need it. Instead, Everyone (all 77 accounts) has Read access, including the 4 terminated users who are still enabled. Sales-Team (14), Operations-All (27), GovPrograms-Staff (6), and tempuser (a dormant shared account) have Modify access. Domain Admins and msp_tech (Bayside) have Full Control. GovPrograms-Staff has 6 members, but only 5 current employees (GovPrograms share permissions, AD export, HR terminations list).
+
+**Criteria.** Access to CUI folders is limited to the people whose jobs need it (least privilege) (NIST CSF PR.AA-05; NIST 800-53 AC-3, AC-6; NIST 800-171 3.1.1, 3.1.2, 3.1.5; SOC 2 CC6.3; ISO 27001 A.5.15, A.8.3; CIS 3.3, 6.8)
+
+**Cause.** Access was added over the years and never taken away. Sales-Team was added in 2022 and Operations-All in 2024 (GovPrograms share permissions). "Everyone" has been inherited from the parent folder since 2017, a default no one changed. No one reviews who has access. The IT Manager said, "We haven't done a formal review. Maybe 2023? There's no schedule for it" (IT Manager interview).
+
+**Effect.** Any stolen password can open CUI. In September, one stolen password gave an attacker Dana's email (see F-02). Under these permissions, a stolen password from any of the 77 accounts, including the 4 terminated accounts still enabled (see F-03), could read the CUI manifests. More than 40 people can change or delete them, by mistake or on purpose. This fails the basic NIST 800-171 requirement Northstar will check: only authorized users get access to CUI (3.1.1).
+
+**Recommendation.**
+1. Today: remove "Everyone" and the tempuser account from the GovPrograms folder.
+2. This week: remove Sales-Team and Operations-All. Give access only to the 5 Government Programs employees and any named Operations staff that the Government Programs Manager approves. Find out who the 6th GovPrograms-Staff member is, and remove them if they don't need access.
+3. Limit Full Control to named IT admins, and give msp_tech access only when Bayside needs it for a ticket (see F-15).
+4. The Government Programs Manager reviews this folder's access every quarter, as part of the access reviews in F-05.
+
+---
+
+
