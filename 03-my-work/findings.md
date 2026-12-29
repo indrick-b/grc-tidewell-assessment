@@ -66,6 +66,8 @@ Each finding uses the standard audit format:
 3. Require MFA on the VPN.
 4. Finish by January 15 to meet the insurer's deadline. Give the help desk a short guide to cut down calls.
 
+> **Lesson learned:** MFA is the control most likely to have stopped the September attack. A strong password can't help once someone types it into a fake page. Turning MFA on only for leadership leaves out accounts like AP, which can move money.
+
 ---
 
 ## F-03: Accounts are not consistently disabled promptly when people leave or company equipment returned
@@ -91,6 +93,8 @@ Each finding uses the standard audit format:
 3. Create an offboarding checklist that lists every system (AD, M365, VPN, LedgerPoint, PayNest) plus equipment return, signed off by HR and IT.
 4. Automate it: when HR enters a termination, an IT ticket opens automatically, and access is removed by end of day.
 5. Every month, compare the HR terminations list to active accounts in every system.
+
+> **Lesson learned:** Offboarding has to cover every system, not just Active Directory. Every account that stayed on was missing an IT ticket, so the fix is the HR-to-IT handoff, not just the 4 accounts.
 
 ---
 
@@ -124,6 +128,8 @@ Each finding uses the standard audit format:
 5. Give kdoyle and acoleman separate admin accounts for admin work, and use their regular accounts for email and web.
 6. Review the Domain Admins group every quarter (see F-05).
 
+> **Lesson learned:** Admin rights pile up because adding access is easy and removing it is nobody's job. Every extra admin account is one more password that unlocks the whole network.
+
 ---
 
 ## F-05: User access is not reviewed on schedule.
@@ -148,6 +154,8 @@ Each finding uses the standard audit format:
 2. Review admin accounts every quarter and all users once a year.
 3. Make the IT Manager the owner, with the GRC Analyst tracking completion.
 4. Keep a signed record of each review as audit evidence.
+
+> **Lesson learned:** Several access problems in this report (F-03, F-04, F-21) come from the same gap: nobody checks. A scheduled review catches them before an attacker does.
 
 ---
 
@@ -175,6 +183,8 @@ Each finding uses the standard audit format:
 4. Upgrade the 4 Windows 10 laptops to Windows 11, or replace them if the hardware can't run it.
 5. Track every system's end-of-support date in the inventory, with an owner, so this doesn't happen again.
 
+> **Lesson learned:** "Meaning to" isn't a plan. A known problem with no owner or deadline can sit for years, and here it sat on the server that holds CUI.
+
 ---
 
 ## F-07: Some devices have not had security patches in the last 30 days.
@@ -199,6 +209,8 @@ Each finding uses the standard audit format:
 2. Set Windows Update to force a restart after a short grace period (for example, 3 days), so updates can't wait forever.
 3. Run a monthly report of every device more than 30 days behind, and follow up with each one.
 4. Add a patching rule to policy: security patches within 30 days, critical ones sooner. Remind staff why restarting matters in training (see F-11).
+
+> **Lesson learned:** Look for overlap. The same 4 laptops were behind on patches, on unsupported Windows 10, and unencrypted. Fixing those first removes the most risk for the least work.
 
 ---
 
@@ -225,6 +237,8 @@ Each finding uses the standard audit format:
 3. Require encryption in policy for every laptop, as part of the joiner-mover-leaver (JML) process: turned on before a laptop is handed out, and checked when it's returned.
 4. Run a monthly report of any laptop without encryption, and fix it right away.
 
+> **Lesson learned:** Encryption decides whether a lost laptop is a possible reportable breach or just a replacement cost. Under Florida's breach law, encrypted data generally isn't treated as a breach.
+
 ---
 
 ## F-09: CUI and company data are stored and shared on unapproved systems (Dropbox)
@@ -249,6 +263,8 @@ Each finding uses the standard audit format:
 2. Move all CUI out of personal Dropbox accounts into the approved service, and have each person confirm in writing that they've deleted their copies.
 3. Block personal cloud storage on company devices.
 4. Remind staff of rule #2 in the acceptable use policy, and explain the approved option in training (see F-11).
+
+> **Lesson learned:** Banning a tool in a policy doesn't stop people from using it. Staff need an approved way to do the job, and someone has to check that they use it.
 
 ---
 
@@ -276,6 +292,8 @@ Each finding uses the standard audit format:
 4. Test a full restore at least once a year, and file the result as evidence for the insurer.
 5. Write a short backup policy: what gets backed up, where copies are kept, who checks failures, and how often restores are tested.
 
+> **Lesson learned:** A backup that has never been restored is a guess, not a backup. A backup in the same room and on the same network as the servers can be lost in the same event.
+
 ---
 
 ## F-11: Not all employees complete security awareness training every year and not all CUI handlers complete CUI training
@@ -300,6 +318,8 @@ Each finding uses the standard audit format:
 2. Set a hard due date (30 days), with weekly reminders. Managers follow up with anyone not done by the deadline.
 3. Run short phishing practice tests every quarter, and give extra training to anyone who clicks.
 4. HR tracks completion and reports it to leadership each quarter. Keep the records as evidence for the insurer and Northstar.
+
+> **Lesson learned:** Optional training doesn't get done. The CUI module was optional, and only 28% of CUI handlers finished it. The employee who was phished said nobody had ever shown her a fake page.
 
 ---
 
@@ -330,6 +350,8 @@ Each finding uses the standard audit format:
 3. Run a practice drill (tabletop exercise) once a year with IT, leadership, HR, and Government Programs.
 4. Review the plan every year and after every real incident.
 
+> **Lesson learned:** An outdated plan can be worse than no plan, because it sends people to someone who left. A plan only works if it's current and people have practiced it.
+
 ---
 
 ## F-13: Incidents are not documented or reported to everyone who must be told (DFARS: 72 hours)
@@ -356,6 +378,8 @@ Each finding uses the standard audit format:
 4. Train everyone who handles CUI on the 72-hour rule and who to tell (see F-11).
 5. Stop keeping manifests in email inboxes. Move them to the approved CUI location (see F-09).
 
+> **Lesson learned:** The DFARS 72-hour clock starts when the incident is discovered. If nobody checks whether CUI was touched, the company can't even know whether it owes a report.
+
 ---
 
 ## F-14: Security logs are not kept long enough or reviewed regularly
@@ -380,6 +404,8 @@ Each finding uses the standard audit format:
 2. Send domain controller and Microsoft 365 logs to a SIEM (such as Splunk) that alerts on warning signs, like sign-ins from other countries, many failed logins, new inbox rules, and admin account changes.
 3. Name an owner who reviews alerts every business day.
 4. When an incident happens, save all related logs for at least 90 days, as DFARS requires (add this to the incident response plan, F-12).
+
+> **Lesson learned:** Logs that aren't kept can't help an investigation. The September attack was ended by a customer's phone call, not an alert, and the evidence was deleted after 30 days.
 
 ---
 
@@ -407,6 +433,8 @@ Each finding uses the standard audit format:
 4. Require a security review and IT approval before any new vendor is hired.
 5. Replace personal Dropbox with an approved service (see F-09).
 
+> **Lesson learned:** Rank vendors by what they can access, not by what they cost. The two vendors with the most access, Bayside and PayNest, were the ones never reviewed.
+
 ---
 
 ## F-16: Not all security policies have an owner, approval, or annual review  
@@ -431,6 +459,8 @@ Each finding uses the standard audit format:
 2. Update all 3 policies and have the CEO or CFO approve them, with the approval date and next review date on each.
 3. Write the new policies these findings call for: backups (F-10), access reviews (F-05), vendor reviews (F-15), and data classification (F-22).
 4. Review every policy once a year, tracked on a calendar by the GRC Analyst.
+
+> **Lesson learned:** Many findings in this report trace back to one cause: nobody owns security. Naming an owner with a review schedule fixes the root, not just the symptoms.
 
 ---
 
@@ -457,6 +487,8 @@ Each finding uses the standard audit format:
 3. Have leadership approve the SSP, enter the score in SPRS, and send everything to Northstar before February 1.
 4. Make one person responsible for tracking every customer security requirement and its deadline, and review them every quarter.
 
+> **Lesson learned:** The SSP comes first. The SPRS score is calculated from it, so a missing SSP blocks every request in the Northstar letter.
+
 ---
 
 ## F-18: Known security gaps are not tracked in a Plan of Action and Milestones (POA&M) or risk register
@@ -482,6 +514,8 @@ Each finding uses the standard audit format:
 3. Send the POA&M to Northstar with the SSP before February 1 (see F-17).
 4. Add every new risk found (from audits, incidents, or vendor reviews) to the register as it comes up.
 
+> **Lesson learned:** Writing a problem down with an owner and a due date is what gets it fixed. Problems that live in people's heads stay open for years.
+
 ---
 
 ## F-19: The inventory doesn't show where CUI is stored.
@@ -506,6 +540,8 @@ Each finding uses the standard audit format:
 2. Add a "holds CUI" column to the laptop inventory, and check Operations and Government Programs laptops to fill it in.
 3. Move CUI out of personal Dropbox and email into the approved places (see F-09, F-13).
 4. Review the inventory every quarter, and use it to keep the SSP's list of CUI locations current (see F-17).
+
+> **Lesson learned:** You can't protect what you don't know you have. Finding where CUI lives comes before encrypting it, restricting it, or deciding whether a loss must be reported.
 
 ---
 
@@ -533,6 +569,8 @@ Each finding uses the standard audit format:
 4. Remove the shared bayside_support account and kdoyle's payment rights.
 5. Turn on MFA for all LedgerPoint users, with no shared passwords (see F-02).
 
+> **Lesson learned:** Some findings can't wait for the report. A suspicious payment about to go out gets escalated the same day. Separation of duties means fraud would need two people, not one.
+
 ---
 
 ## F-21: Access to CUI folders is not limited to the people whose jobs need it
@@ -558,6 +596,8 @@ Each finding uses the standard audit format:
 3. Limit Full Control to named IT admins, and give msp_tech access only when Bayside needs it for a ticket (see F-15).
 4. The Government Programs Manager reviews this folder's access every quarter, as part of the access reviews in F-05.
 
+> **Lesson learned:** One gap makes another worse. Open folder permissions, plus former employees' accounts that were never turned off, give a stolen password more ways to reach CUI.
+
 ---
 
 ## F-22: Information is not classified, and systems that hold CUI are not identified or given a security category
@@ -582,6 +622,8 @@ Each finding uses the standard audit format:
 2. Complete a FIPS 199 categorization for each system that holds CUI (see 03-my-work/rmf/fips199-categorization.md).
 3. Add the classification rules to the annual security training (see F-10).
 4. Review the policy and the system categories every year, or when a new contract brings in new kinds of data.
+
+> **Lesson learned:** A label someone else puts on your data isn't a classification scheme. If staff can't tell which data is sensitive, they can't handle it correctly.
 
 ---
 
