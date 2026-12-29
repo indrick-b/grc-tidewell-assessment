@@ -493,7 +493,7 @@ Each finding uses the standard audit format:
 | Risk rating | |
 | Status | Not met |
 
-**Condition.** The server inventory marks which servers hold CUI: FS01, APP01, SQL01, and BACKUP01. The laptop inventory has no CUI column, and when asked which laptops have CUI, Tom Alvarez said "Not exactly. Anyone in Operations or Government Programs might" (Government Programs interview). CUI also sits in places neither inventory tracks: personal Dropbox accounts, which aren't approved (TW-09), and email inboxes, like Dana's, which hold manifests (AP Clerk interview). Not met: only servers are tracked, so Tidewell can't say which laptops hold CUI or make sure they're protected.
+**Condition.** The server inventory marks which servers hold CUI: FS01, APP01, SQL01, and BACKUP01. The laptop inventory has no CUI column, and when asked which laptops have CUI, Tom Alvarez said "Not exactly. Anyone in Operations or Government Programs might" (Government Programs interview). CUI also sits in places neither inventory tracks: personal Dropbox accounts, which aren't approved (see F-09), and email inboxes, like Dana's, which hold manifests (AP Clerk interview). Only servers are tracked, so Tidewell can't say which laptops hold CUI or make sure they're protected.
 
 **Criteria.** An accurate inventory shows every device and where CUI is stored (NIST CSF ID.AM-01, ID.AM-07, NIST 800-53 CM-8; NIST 800-171 3.4.1; SOC 2 CC6.1; ISO 27001 A.5.9; CIS 1.1, 3.2 )
 
