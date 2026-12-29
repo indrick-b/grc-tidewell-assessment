@@ -202,7 +202,7 @@ Each finding uses the standard audit format:
 
 ---
 
-## F-08: All laptops are not encrypted, including ones that may hold CUI.
+## F-08: Not all laptops are encrypted, including ones that may hold CUI.
 
 | Field | Detail |
 | --- | --- |
@@ -303,7 +303,7 @@ Each finding uses the standard audit format:
 
 —--
 
-## F-12: A current incident response plan exists, is reviewed yearly, and is tested
+## F-12: A current incident response plan does not exists and is  not reviewed annually or tested
 
 | Field | Detail |
 | --- | --- |
@@ -388,7 +388,7 @@ Each finding uses the standard audit format:
 | Field | Detail |
 | --- | --- |
 | Control | TW-15 |
-| Frameworks | NIST CSF GV.SC-07; NIST 800-53 SA-9, SA-6; SOC 2 CC9.2; ISO 27001 A.5.19, A.5.20, A.5.22; CIS 15.1, 15.4, 15.5 |
+| Frameworks | NIST CSF GV.SC-07; NIST 800-53 SA-9, SR-6; SOC 2 CC9.2; ISO 27001 A.5.19, A.5.20, A.5.22; CIS 15.1, 15.4, 15.5 |
 | Risk rating | |
 | Status | Not met |
 
@@ -434,3 +434,27 @@ Each finding uses the standard audit format:
 
 —--
 
+## F-17: There is no System Security Plan (SSP) that describes the systems that handle CUI and how each requirement is met
+
+| Field | Detail |
+| --- | --- |
+| Control | TW-17 |
+| Frameworks | NIST CSF GV.OC-03; NIST 800-53 PL-2; NIST 800-171 3.12.4 |
+| Risk rating | |
+| Status | Not met |
+
+**Condition.** No System Security Plan exists. When asked about one, the Government Programs Manager said "A what?" and that she forwarded Northstar's request to Kevin (Government Programs interview). Kevin's interview doesn't mention an SSP. Northstar requires an SSP, POA&M, SPRS score, and a named cybersecurity contact by February 1, 2027 (Northstar letter). Without an SSP, Tidewell can't produce an SPRS score.
+
+**Criteria.** A System Security Plan (SSP) describes the systems that handle CUI and how each requirement is met (NIST CSF GV.OC-03; NIST 800-53 PL-2; NIST 800-171 3.12.4). 
+
+**Cause.** No one took ownership of Northstar's request. The Government Programs Manager forwarded it to the IT Manager, and his interview doesn't mention it (Government Programs and IT Manager interviews). Until now, no one at Tidewell was responsible for contract security requirements like DFARS and CMMC.
+
+**Effect.** Northstar needs an SSP, a POA&M, an SPRS score from a CMMC Level 2 self-assessment, and a named cybersecurity contact by February 1, 2027 (Northstar letter). An SPRS score is calculated from the SSP, so without one, Tidewell can't meet any of these requests. Missing them puts the Northstar contract at risk, and that contract is about 30% of Tidewell's revenue.
+
+**Recommendation.**
+1. This week: name the cybersecurity contact for the Northstar subcontract, and confirm to Northstar that the work is underway.
+2. By January 15, 2027: the GRC Analyst and IT Manager complete the SSP and POA&M, then calculate the SPRS score (drafts: rmf/system-security-plan.md and poam.csv).
+3. Have leadership approve the SSP, enter the score in SPRS, and send everything to Northstar before February 1.
+4. Make one person responsible for tracking every customer security requirement and its deadline, and review them every quarter.
+
+—--
