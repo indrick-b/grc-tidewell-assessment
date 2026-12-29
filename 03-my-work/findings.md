@@ -560,4 +560,27 @@ Each finding uses the standard audit format:
 
 ---
 
+## F-22: Information is not classified, and systems that hold CUI are not identified or given a security category
 
+| Field | Detail |
+| --- | --- |
+| Control | TW-26 |
+| Frameworks | NIST CSF ID.AM-05; NIST 800-53 RA-2; SOC 2 C1.1; ISO 27001 A.5.12; CIS 3.7 |
+| Risk rating | |
+| Status | Not met |
+
+**Condition.** Tidewell has no way to classify its own data, and no security category for its CUI systems. The only labels come from Northstar, whose manifests arrive "stamped CUI at the top" (Government Programs interview). None of Tidewell's 3 policies sets labels like Confidential, Internal, or Public (password policy, IR plan, AUP). No FIPS 199 categorization exists for the systems that hold CUI.
+
+**Criteria.** Information is classified, and systems that hold CUI are identified and given a security category (NIST CSF ID.AM-05; NIST 800-53 RA-2; SOC 2 C1.1; ISO 27001 A.5.12; CIS 3.7)
+
+**Cause.** Before the Northstar contract, Tidewell had no data that seemed to need labels, and no one is responsible for security policy. When CUI started arriving, the policies were never updated to say how to handle it (see F-16).
+
+**Effect.** Staff can't tell which data needs protecting, so sensitive data gets handled like everyday files. CUI has already ended up in personal Dropbox accounts (F-09) and in email inboxes (F-13), and no one knows which laptops hold it (F-19). Without a security category for each system that holds CUI, Tidewell can't choose the right level of protection or write its SSP (F-17).
+
+**Recommendation.**
+1. This month: write a one-page data classification policy with 4 labels (CUI, Confidential, Internal, Public) and a short handling rule for each: where it can be stored, who can see it, and how it can be shared.
+2. Complete a FIPS 199 categorization for each system that holds CUI (see 03-my-work/rmf/fips199-categorization.md).
+3. Add the classification rules to the annual security training (see F-10).
+4. Review the policy and the system categories every year, or when a new contract brings in new kinds of data.
+
+---
