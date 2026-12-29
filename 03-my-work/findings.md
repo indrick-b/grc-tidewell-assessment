@@ -301,7 +301,7 @@ Each finding uses the standard audit format:
 3. Run short phishing practice tests every quarter, and give extra training to anyone who clicks.
 4. HR tracks completion and reports it to leadership each quarter. Keep the records as evidence for the insurer and Northstar.
 
-—--
+---
 
 ## F-12: A current incident response plan does not exists and is  not reviewed annually or tested
 
@@ -330,7 +330,7 @@ Each finding uses the standard audit format:
 3. Run a practice drill (tabletop exercise) once a year with IT, leadership, HR, and Government Programs.
 4. Review the plan every year and after every real incident.
 
-—--
+---
 
 ## F-13: Incidents are not documented or reported to everyone who must be told (DFARS: 72 hours)
 
@@ -356,7 +356,7 @@ Each finding uses the standard audit format:
 4. Train everyone who handles CUI on the 72-hour rule and who to tell (see F-11).
 5. Stop keeping manifests in email inboxes. Move them to the approved CUI location (see F-09).
 
-—--
+---
 
 ## F-14: Security logs are not kept long enough or reviewed regularly
 
