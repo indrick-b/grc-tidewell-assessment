@@ -483,3 +483,29 @@ Each finding uses the standard audit format:
 4. Add every new risk found (from audits, incidents, or vendor reviews) to the register as it comes up.
 
 ---
+
+## F-19: The inventory doesn't show where CUI is stored.
+
+| Field | Detail |
+| --- | --- |
+| Control | TW-19 |
+| Frameworks | NIST CSF ID.AM-01, ID.AM-07, NIST 800-53 CM-8; NIST 800-171 3.4.1; SOC 2 CC6.1; ISO 27001 A.5.9; CIS 1.1, 3.2 |
+| Risk rating | |
+| Status | Not met |
+
+**Condition.** The server inventory marks which servers hold CUI: FS01, APP01, SQL01, and BACKUP01. The laptop inventory has no CUI column, and when asked which laptops have CUI, Tom Alvarez said "Not exactly. Anyone in Operations or Government Programs might" (Government Programs interview). CUI also sits in places neither inventory tracks: personal Dropbox accounts, which aren't approved (TW-09), and email inboxes, like Dana's, which hold manifests (AP Clerk interview). Not met: only servers are tracked, so Tidewell can't say which laptops hold CUI or make sure they're protected.
+
+**Criteria.** An accurate inventory shows every device and where CUI is stored (NIST CSF ID.AM-01, ID.AM-07, NIST 800-53 CM-8; NIST 800-171 3.4.1; SOC 2 CC6.1; ISO 27001 A.5.9; CIS 1.1, 3.2 )
+
+**Cause.** There's no rule about where CUI is allowed to be stored, so staff keep copies wherever it is convenient: laptops, personal Dropbox, and email. There's no way to label data as CUI (see F-22), and no one is responsible for tracking where it goes.
+
+**Effect.** Tidewell can't protect what it doesn't know it has. It can't make sure every laptop holding CUI is encrypted (F-08). It can't write an accurate SSP, which must list every place CUI is stored (F-17). If a laptop is lost, Tidewell can't tell whether it's a reportable CUI incident (F-13).
+
+**Recommendation.**
+1. This month: set a rule that CUI may only be stored in approved places: the GovPrograms folder and the new approved file-sharing service (see F-09). Ban copies on laptops unless a laptop is approved and encrypted.
+2. Add a "holds CUI" column to the laptop inventory, and check Operations and Government Programs laptops to fill it in.
+3. Move CUI out of personal Dropbox and email into the approved places (see F-09, F-13).
+4. Review the inventory every quarter, and use it to keep the SSP's list of CUI locations current (see F-17).
+
+---
+
