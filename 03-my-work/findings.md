@@ -303,7 +303,7 @@ Each finding uses the standard audit format:
 
 ---
 
-## F-12: A current incident response plan does not exists and is  not reviewed annually or tested
+## F-12:  The incident response plan is from 2019, has never been tested, and names someone who left
 
 | Field | Detail |
 | --- | --- |
@@ -394,7 +394,7 @@ Each finding uses the standard audit format:
 
 **Condition.** 3 of 6 vendors have never had a security review: Bayside (Domain Admin and Global Admin access), PayNest (employee SSNs and bank accounts), and Dropbox (personal accounts with no contract or IT approval). The other 3 were last reviewed in 2021–2024, so none in the past year. RouteLine handles defense shipment data, and its SOC 2 report expired in 2024 (vendor list). The CFO said vendors are chosen on price and references, and "We don't ask vendors security questions" (CFO interview).
 
-**Criteria.** Vendors with access to sensitive data are reviewed for security before and during the contract (NIST CSF GV.SC-07; NIST 800-53 SA-9, SA-6; SOC 2 CC9.2; ISO 27001 A.5.19, A.5.20, A.5.22; CIS 15.1, 15.4, 15.5). 
+**Criteria.** Vendors with access to sensitive data are reviewed for security before and during the contract (NIST CSF GV.SC-07; NIST 800-53 SA-9, SR-6; SOC 2 CC9.2; ISO 27001 A.5.19, A.5.20, A.5.22; CIS 15.1, 15.4, 15.5). 
 
 **Cause.** There is no security review policy, procedure, or process for picking, vetting, or managing access for vendors. The CFO said vendors are chosen on price and references, and "We don't ask vendors security questions" (CFO interview). Decisions are made based on cost rather than IT approval.
 
@@ -582,5 +582,16 @@ Each finding uses the standard audit format:
 2. Complete a FIPS 199 categorization for each system that holds CUI (see 03-my-work/rmf/fips199-categorization.md).
 3. Add the classification rules to the annual security training (see F-10).
 4. Review the policy and the system categories every year, or when a new contract brings in new kinds of data.
+
+---
+
+## Controls that are working
+
+| Control | Evidence |
+| --- | --- |
+| TW-20 EDR | 48 of 48 laptops have the EDR agent installed, and servers were confirmed in the EDR console |
+| TW-21 Background checks | 5 of 5 sampled files had completed checks. Watch item: hires before 2018 may not be covered |
+| TW-22 Physical security | Badges, locked front door, and a visitor log, confirmed by observation. Open question: server closet access |
+| TW-23 Firewall reviews | September 2026 quarterly review report received, within 90 days |
 
 ---
