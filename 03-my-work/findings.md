@@ -407,7 +407,7 @@ Each finding uses the standard audit format:
 4. Require a security review and IT approval before any new vendor is hired.
 5. Replace personal Dropbox with an approved service (see F-09).
 
-—--
+---
 
 ## F-16: Not all security policies have an owner, approval, or annual review  
 
@@ -432,7 +432,7 @@ Each finding uses the standard audit format:
 3. Write the new policies these findings call for: backups (F-10), access reviews (F-05), vendor reviews (F-15), and data classification (F-22).
 4. Review every policy once a year, tracked on a calendar by the GRC Analyst.
 
-—--
+---
 
 ## F-17: There is no System Security Plan (SSP) that describes the systems that handle CUI and how each requirement is met
 
