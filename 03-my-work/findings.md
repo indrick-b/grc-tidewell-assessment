@@ -409,5 +409,28 @@ Each finding uses the standard audit format:
 
 —--
 
+## F-16: Not all security policies have an owner, approval, or annual review  
 
+| Field | Detail |
+| --- | --- |
+| Control | TW-16 |
+| Frameworks | NIST CSF GV.PO-02; NIST 800-53 PL-1; SOC 2 CC5.3; ISO 27001 A.5.1 |
+| Risk rating | |
+| Status | Not met |
+
+**Condition.** None of Tidewell's 3 security policies has ever been reviewed. The password policy (2016) and incident response plan (2019) were both written by R. Sutter, a former IT Manager who left in 2019, and neither has a recorded approval. The acceptable use policy (2021) was approved by the CEO but never reviewed since (all three policies). The CFO said policies have no owner ("Nobody, really") and have "never been formally approved or reviewed." The AUP record shows one was approved (CFO interview).
+
+**Criteria.** Security policies have an owner, are approved, and are reviewed every year (NIST CSF GV.PO-02; NIST 800-53 PL-1; SOC 2 CC5.3; ISO 27001 A.5.1). 
+
+**Cause.** When the former IT Manager left in 2019, no one took over his policies, and until now no one at Tidewell was responsible for security policy. Asked who owns the policies, the CFO said, "Nobody, really" (CFO interview).
+
+**Effect.** Policies without owners fall out of date and stop being followed. The 2016 password policy follows guidance NIST has since replaced (F-01). The 2019 incident response plan didn't help during the September attack (F-12). The acceptable use policy bans personal Dropbox, but staff use it anyway (F-09). Northstar and any SOC 2 auditor will expect current, approved policies, and Tidewell can't show them.
+
+**Recommendation.**
+1. This month: assign an owner to each policy, such as the IT Manager for password and incident response, and HR for acceptable use.
+2. Update all 3 policies and have the CEO or CFO approve them, with the approval date and next review date on each.
+3. Write the new policies these findings call for: backups (F-10), access reviews (F-05), vendor reviews (F-15), and data classification (F-22).
+4. Review every policy once a year, tracked on a calendar by the GRC Analyst.
+
+—--
 
