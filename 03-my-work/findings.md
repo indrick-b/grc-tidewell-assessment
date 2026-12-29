@@ -457,4 +457,4 @@ Each finding uses the standard audit format:
 3. Have leadership approve the SSP, enter the score in SPRS, and send everything to Northstar before February 1.
 4. Make one person responsible for tracking every customer security requirement and its deadline, and review them every quarter.
 
-—--
+---
