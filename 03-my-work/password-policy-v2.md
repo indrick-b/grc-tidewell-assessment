@@ -1,7 +1,5 @@
 # Tidewell Logistics — Password and Authentication Policy (DRAFT v2.0)
 
-> Draft written by the GRC Analyst to replace policy IT-004 (2016). Fill in each section. The prompts in *italics* tell you what belongs there. Delete them when you're done.
-
 | Field | Value |
 | --- | --- |
 | Policy number | IT-004 |
@@ -9,7 +7,7 @@
 | Policy owner | Kevin Doyle, IT Manager |
 | Approved by | Priya Natarajan, CFO |
 | Effective date | On approval |
-| Next review | 2026-12-15 |
+| Next review | 2027-12-15 |
 | Replaces | IT-004 v1.0 (March 1, 2016) |
 
 ## 1. Purpose
@@ -20,8 +18,8 @@ This policy applies to:
 - People: all employees, contractors, temporary workers, and vendors with access to Tidewell systems (such as Bayside IT)
 - Accounts: personal user accounts, admin accounts, shared accounts, and service accounts
 - Systems: Microsoft 365 email, the VPN, LedgerPoint, PayNest, and every system that holds CUI
+
 ## 3. Password requirements
-Base these on NIST SP 800-63B-4, section 3.1.1.2. Cover the following:
 1. Passwords must be at least 15 characters.
 2. Systems must allow passwords of at least 64 characters, including spaces.
 3. Passwords are not required to include symbols, numbers, or capital letters.
@@ -49,19 +47,19 @@ Base these on NIST SP 800-63B-4, section 3.1.1.2. Cover the following:
 ## 8. Compliance mapping
 | Requirement | Framework reference |
 | --- | --- |
-| | NIST SP 800-63B-4 §3.1.1.2 |
-| | NIST SP 800-53 IA-5(1), IA-2(1), IA-2(2) |
-| | NIST SP 800-171 3.5.3, 3.5.7, 3.5.8 |
-| | SOC 2 CC6.1 |
+| Section 3: 15-character minimum, 64-character maximum, blocklist check, no composition rules, change only on evidence of compromise | NIST SP 800-63B-4 §3.1.1.2 |
+| Sections 3 and 4: password rules and MFA for all users and admin accounts | NIST SP 800-53 IA-5(1), IA-2(1), IA-2(2) |
+| Sections 4 and 5: MFA, and no reuse of shared or stolen passwords | NIST SP 800-171 3.5.3, 3.5.7, 3.5.8 |
+| Sections 2 to 6: who must log in, and how | SOC 2 CC6.1 |
 
 ## 9. Enforcement
-1.) Employees who don't follow this policy may face disciplinary action.
-2.) Vendors and contractors who don't follow it may lose access, and it may be treated as a breach of their contract.
-3.) Users get reminders before a deadline. After the deadline, accounts that don't meet this policy (for example, no MFA) are blocked from signing in until they do.
-4.) IT checks compliance each month (MFA report, password settings) and reports gaps to the policy owner.
+1. Employees who don't follow this policy may face disciplinary action.
+2. Vendors and contractors who don't follow it may lose access, and it may be treated as a breach of their contract.
+3. Users get reminders before a deadline. After the deadline, accounts that don't meet this policy (for example, no MFA) are blocked from signing in until they do.
+4. IT checks compliance each month (MFA report, password settings) and reports gaps to the policy owner.
 
 ## 10. Revision history
 | Version | Date | Author | Change |
 | --- | --- | --- | --- |
 | 1.0 | 2016-03-01 | R. Sutter | Original policy |
-| 2.0 | | Indrick Bodkin | Rewritten to follow NIST SP 800-63B-4 12-31-2026 |
+| 2.0 | 2026-11-30 | Indrick Bodkin | Rewritten to follow NIST SP 800-63B-4 |
