@@ -2,15 +2,13 @@
 
 **To:** Marcus Hale (CEO), Priya Natarajan (CFO)
 **From:** Indrick Bodkin, GRC Analyst
-**Date:**
-
-> Keep this to one page. Leaders read the first paragraph and the table. Use plain words: no control IDs in the main text.
+**Date:** 2026-11-30
 
 ## Bottom line
 Tidewell is highly exposed: 19 of the 22 risks I found are rated High, and several are already happening. In September, one stolen password led to a $48,500 fraudulent payment. The single most important fix is turning on MFA for every account by December 2. It would most likely have stopped September's attack, and our insurer requires it by January 15. Fixing these protects our cyber insurance renewal (January 15), our Northstar defense contract (about 30% of revenue, due February 1), and our Brightwater customer review.
 
 ## What we tested
-*One sentence: how many controls, which frameworks, what evidence (interviews, policies, system exports, sign-in logs, vendor documents).*
+We tested 26 security controls against 6 frameworks (including NIST 800-171, which Northstar requires), using interviews, policies, system exports, sign-in logs, and vendor documents.
 
 ## Results at a glance
 | Result | Count |
@@ -25,13 +23,14 @@ Tidewell is highly exposed: 19 of the 22 risks I found are rated High, and sever
 After the planned fixes, no risks stay High: 15 become Medium and 7 become Low.
 
 ## Risk picture
-*Paste or describe the heat map from the workbook. How many risks are in the red zone?*
+19 of 22 risks sit in the red (High) zone of the heat map. The highest is MFA, scored 25 out of 25.
 
 ## Top 5 fixes, in order
+Do this week: hold the November 14 SecureShred payment and confirm the bank change by phone; check the September email logs for any CUI access.
 | # | Fix | Why it's first | Protects | Rough cost | Owner | Target date |
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 | Turn on MFA (a code on your phone at login) for every account and the VPN | One stolen password cost $48,500 in September; MFA would most likely have stopped it | Insurance, Northstar, Brightwater | Staff time; confirm license cost | IT Manager | Dec 2, 2026 |
-| 2 | Write the security plan Northstar requires, the fix list, and our compliance score | Northstar requires all of it by February 1, and none of it exists yet	Northstar contract |Northstar contract (about 30% of revenue) | Staff time; confirm license cost | Government Programs Manager | Jan 15, 2027 |
+| 2 | Write the security plan Northstar requires, the fix list, and our compliance score | Northstar requires all of it by February 1, and none of it exists yet | Northstar contract (about 30% of revenue) | Staff time | Government Programs Manager | Jan 15, 2027 |
 | 3 | Turn off former employees' accounts and get the missing laptop back | One former employee logged in 5 weeks after he left; his unencrypted laptop may hold CUI | Northstar, insurance | Staff time | HR Director | Dec 2, 2026 |
 | 4 | Encrypt the 11 unencrypted laptops, Operations first | A lost unencrypted laptop with CUI could mean a federal report and breach notices | Northstar, Brightwater | Staff time | IT Manager | Dec 2, 2026 |
 | 5 | Require two people for every vendor payment, and a phone check for bank changes | One person can change where money goes and pay it alone, which is how the September fraud worked | Company money, insurance | Staff time | CFO | Dec 2, 2026 |
@@ -49,4 +48,4 @@ After the planned fixes, no risks stay High: 15 become Medium and 7 become Low.
 3. September incident (CEO): approve a check of the September email logs and a legal review this week. If CUI was reached, the CEO approves reporting to the DoD and Northstar right away.
 
 ## What's working
-Tidewell does several things well: every laptop and server has active threat protection (EDR), new hires are background-checked, the office has badge access and a visitor log, and the firewall rules are reviewed every quarter. Servers are patched monthly, and most laptops are up to date.
+Tidewell does several things well: every laptop and server has active threat protection (EDR), new hires are background-checked, the office has badge access and a visitor log, and the firewall rules are reviewed every quarter. Servers are patched monthly (except the old file server being replaced).
