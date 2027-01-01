@@ -12,7 +12,7 @@
 | Date | |
 
 ## 1. System description
-*In 3–5 sentences, say what the system does, who uses it, and what CUI it handles. Write it so a Northstar reviewer who has never visited Tidewell understands.*
+The Tidewell CUI Environment supports Tidewell's work as a subcontractor to Northstar Defense Services, planning shipments of military equipment. It receives shipping manifests marked CUI from Northstar by email, stores them on the file server (FS01), and uses them to schedule shipments in the dispatch application (APP01 and SQL01) and with the carrier partner RouteLine. About 25 employees in Government Programs and Operations handle CUI, supported by two IT staff and an outside IT provider (Bayside). The environment runs on Active Directory and Microsoft 365, with Windows laptops, VPN access, and nightly backups to BACKUP01.
 
 ## 2. Roles
 | Role | Name | Responsibility |
