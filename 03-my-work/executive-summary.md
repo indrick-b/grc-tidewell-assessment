@@ -27,6 +27,7 @@ After the planned fixes, no risks stay High: 15 become Medium and 7 become Low.
 
 ## Top 5 fixes, in order
 Do this week: hold the November 14 SecureShred payment and confirm the bank change by phone; check the September email logs for any CUI access.
+
 | # | Fix | Why it's first | Protects | Rough cost | Owner | Target date |
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 | Turn on MFA (a code on your phone at login) for every account and the VPN | One stolen password cost $48,500 in September; MFA would most likely have stopped it | Insurance, Northstar, Brightwater | Staff time; confirm license cost | IT Manager | Dec 2, 2026 |
