@@ -18,9 +18,9 @@ FIPS 199 asks three questions about a system's information. For each one, the an
 
 | # | Information at Tidewell | Closest 800-60 information type (ID + name) | Suggested C / I / A | Your C / I / A | Why you changed it (or didn't) |
 | --- | --- | --- | --- | --- | --- |
-| 1 | Northstar shipping manifests marked CUI (item lists, quantities, pickup/delivery points, dates) | *Hint: look under Supply Chain Management* | | | *Hint: CUI Basic is protected at no less than Moderate confidentiality (32 CFR 2002.14)* |
-| 2 | Customer invoices and payment records | | | | |
-| 3 | Employee records (SSNs, bank accounts, via PayNest) | | | | |
+| 1 | Northstar shipping manifests marked CUI (item lists, quantities, pickup/delivery points, dates) | C.3.4.3 Logistics Management Information Type | {(confidentiality, Low), (integrity, Low), (availability, Low)} | {(confidentiality, Moderate), (integrity, Moderate), (availability, Moderate)} | C raised to Moderate: CUI Basic must be protected at no less than Moderate confidentiality (32 CFR 2002.14), and the manifests show where and when military equipment moves. I raised to Moderate: a changed quantity, address, or date could send military equipment to the wrong place. A raised to Moderate: if manifests are unavailable, defense shipments are delayed, which is serious harm to the Northstar contract. |
+| 2 | Customer invoices and payment records | C.3.2.5 Payments Information Type | {(confidentiality, Low), (integrity, Moderate), (availability, Low)} | {(confidentiality, Low), (integrity, Moderate), (availability, Low)} | C stays Low: invoices aren't secret. I stays Moderate: a changed payment destination caused a $48,500 loss in September. A stays Low: a short delay in billing doesn't cause serious harm. |
+| 3 | Employee records (SSNs, bank accounts, via PayNest) |  | | | |
 | 4 | Shipment schedules in the dispatch app (APP01/SQL01, RouteLine) | | | | *Hint: what happens to Operations if dispatch is down for a day?* |
 
 ## Step 2: Apply the "high-water mark"
