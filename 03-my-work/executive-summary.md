@@ -30,8 +30,8 @@ After the planned fixes, no risks stay High: 15 become Medium and 7 become Low.
 ## Top 5 fixes, in order
 | # | Fix | Why it's first | Protects | Rough cost | Owner | Target date |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | Turn on MFA (a code on your phone at login) for every account and the VPN | One stolen password cost $48,500 in September; MFA would most likely have stopped it | One stolen password cost $48,500 in September; MFA would most likely have stopped it | Staff time; confirm license cost | IT Manager | Dec 2, 2026 |
-| 2 | Turn on MFA (a code on your phone at login) for every account and the VPN | One stolen password cost $48,500 in September; MFA would most likely have stopped it | Insurance, Northstar, Brightwater | Staff time; confirm license cost | Government Programs Manager | Jan 15, 2027 |
+| 1 | Turn on MFA (a code on your phone at login) for every account and the VPN | One stolen password cost $48,500 in September; MFA would most likely have stopped it | Insurance, Northstar, Brightwater | Staff time; confirm license cost | IT Manager | Dec 2, 2026 |
+| 2 | Write the security plan Northstar requires, the fix list, and our compliance score | Northstar requires all of it by February 1, and none of it exists yet	Northstar contract |Northstar contract (about 30% of revenue) | Staff time; confirm license cost | Government Programs Manager | Jan 15, 2027 |
 | 3 | Turn off former employees' accounts and get the missing laptop back | One former employee logged in 5 weeks after he left; his unencrypted laptop may hold CUI | Northstar, insurance | Staff time | HR Director | Dec 2, 2026 |
 | 4 | Encrypt the 11 unencrypted laptops, Operations first | A lost unencrypted laptop with CUI could mean a federal report and breach notices | Northstar, Brightwater | Staff time | IT Manager | Dec 2, 2026 |
 | 5 | Require two people for every vendor payment, and a phone check for bank changes | One person can change where money goes and pay it alone, which is how the September fraud worked | Company money, insurance | Staff time | CFO | Dec 2, 2026 |
@@ -39,12 +39,14 @@ After the planned fixes, no risks stay High: 15 become Medium and 7 become Low.
 ## Deadlines we're working against
 | Date | Who | What they need | On track? |
 | --- | --- | --- | --- |
-| 2026-12-15 | Brightwater Retail | Questionnaire answers + SOC 2 plan | |
-| 2027-01-15 | Harborline Mutual | MFA, tested backups, training, current IR plan | |
-| 2027-02-01 | Northstar Defense | SSP, POA&M, SPRS score, security contact | |
+| 2026-12-15 | Brightwater Retail | Questionnaire answers + SOC 2 plan | Yes. Answers are drafted; CFO review needed before December 15. |
+| 2027-01-15 | Harborline Mutual | MFA, tested backups, training, current IR plan | At risk. All 4 are planned for December 2, but none has started. MFA must begin this week. |
+| 2027-02-01 | Northstar Defense | SSP, POA&M, SPRS score, security contact | At risk. No security plan exists yet. A contact must be named this week, and the plan finished by January 15 to leave a buffer. |
 
 ## Decisions needed from leadership
-*What do you need them to approve? For example, budget, a policy sign-off, or whether to report the September incident to Northstar now.*
+1. Budget (CFO): approve funding for MFA licenses, a log monitoring tool (SIEM), a replacement file server, and a CUI-approved file-sharing service. Costs to be confirmed; MFA and file sharing are needed first.
+2. Policy sign-off (CFO): approve the new password policy by December 15, 2026; the other 2 policies follow.
+3. September incident (CEO): approve a check of the September email logs and a legal review this week. If CUI was reached, the CEO approves reporting to the DoD and Northstar right away.
 
 ## What's working
-*One or two sentences. Give credit where it's due.*
+Tidewell does several things well: every laptop and server has active threat protection (EDR), new hires are background-checked, the office has badge access and a visitor log, and the firewall rules are reviewed every quarter. Servers are patched monthly, and most laptops are up to date.
