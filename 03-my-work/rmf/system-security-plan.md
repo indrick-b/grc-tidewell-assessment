@@ -17,11 +17,11 @@ Tidewell's CUI environment supports its work as a subcontractor to Northstar Def
 ## 2. Roles
 | Role | Name | Responsibility |
 | --- | --- | --- |
-| System Owner | | *Business leader accountable for the CUI work* |
-| Information System Security Officer (ISSO) / security contact for Northstar | | *Northstar's letter, item 4, asks for this name* |
-| System Administrator | | |
-| Risk acceptance authority | | |
-| GRC / compliance | Indrick Bodkin | Maintains the SSP and POA&M |
+| System Owner | Shauna Owens, Government Programs Manager | Accountable for the Northstar work and its CUI |
+| Information System Security Officer (ISSO) / security contact for Northstar | To be named by leadership (POAM-17) | Cybersecurity contact for the subcontract (Northstar letter, item 4) |
+| System Administrator | Kevin Doyle, IT Manager (with Bayside IT) | Runs and maintains the servers, accounts, and laptops |
+| Risk acceptance authority | Marcus Hale, CEO | Accepts remaining risk for the company |
+| GRC / compliance | Indrick Bodkin, GRC Analyst | Maintains the SSP and POA&M |
 
 ## 3. Authorization boundary (what's "inside" the system)
 *List every place CUI is stored, processed, or sent. Use the interviews, the server and laptop inventories, the vendor list, and the share permissions. If CUI is somewhere it shouldn't be (for example, a personal account), list it anyway and mark it "unauthorized — see finding."*
