@@ -71,34 +71,30 @@ Red flags in this flow: manifests reach inboxes outside Government Programs, som
 | Req | Requirement (short) | Status | How Tidewell meets it today | POA&M |
 | --- | --- | --- | --- | --- |
 | 3.5.7 | Enforce minimum password complexity | Implemented (change planned) | Active Directory enforces policy IT-004: an 8-character minimum with upper case, lower case, number, and symbol. This meets the wording of 3.5.7, but it does not follow current NIST guidance (SP 800-63B-4), which favors length and a banned-password list over composition rules. Tidewell plans a 15-character minimum and a banned-password list (POAM-01) and will confirm with Northstar that the new approach satisfies 3.5.7. | POAM-01 |
-| 3.1.1 | Limit system access to authorized users | Not implemented | | POAM-03,  POAM-21 |
-| 3.1.2 | Limit users to the transactions and functions they're allowed | Not implemented | | POAM-21 |
-| 3.1.4 | Separate duties of individuals | Not implemented | | POAM-04 |
-| 3.1.5 | Least privilege, including for privileged accounts | Not implemented | | POAM-04 |
-| 3.1.19 | Encrypt CUI on mobile devices | Partially implemented | | POAM-08 |
-| 3.1.20 | Control connections to external systems | Not implemented | | POAM-09 |
-| 3.2.1 / 3.2.2 | Security awareness and role-based training | Partially implemented | | POAM-11 |
-| 3.3.1 | Create and keep audit logs | Partially implemented | | POAM-14 |
-| 3.3.5 | Correlate and review audit logs | Not implemented | | POAM-14 |
-| 3.4.1 | Baseline configurations and inventories | Partially implemented | | POAM-19, POAM-06 |
-| 3.5.3 | MFA for privileged accounts and network access | Not implemented | | POAM-02 |
-| 3.5.8 | Prohibit password reuse | Implemented (per policy) | | POAM-01 |
-| 3.6.1 | Incident handling capability | Not implemented | | POAM-12 |
-| 3.6.2 | Track, document, and report incidents | Not implemented | | POAM-13 |
-| 3.6.3 | Test the incident response capability | Not implemented | | POAM-12 |
-| 3.8.9 | Protect backups that contain CUI | Partially implemented | | POAM-10 |
-| 3.9.2 | Protect CUI during and after personnel actions (terminations) | Not implemented | | POAM-03 |
-| 3.10.1 / 3.10.4 | Physical access and visitor logs | Implemented | | None |
-| 3.12.2 | Plans of action to fix deficiencies | Not implemented | | POAM-18 |
-| 3.12.4 | System Security Plan | Not implemented | | POAM-17 |
-| 3.13.1 | Monitor and protect the network boundary | Partially implemented | | POAM-02, POAM-14 |
-| 3.13.16 | Protect CUI at rest | Not implemented | | POAM-08, POAM-09 |
+| 3.1.1 | Limit system access to authorized users | Not implemented | 4 of 9 former employees still had working accounts, and every account can read the CUI folder on FS01 through "Everyone" (F-03, F-21). | POAM-03, POAM-21 |
+| 3.1.2 | Limit users to the transactions and functions they're allowed | Not implemented | Sales, all of Operations, and a shared temporary account can change files in the CUI folder, though only Government Programs staff need it (F-21). | POAM-21 |
+| 3.1.4 | Separate duties of individuals | Not implemented | Admins use the same account for admin work and daily email and web use, and a shared admin account is used by several people (F-04). | POAM-04 |
+| 3.1.5 | Least privilege, including for privileged accounts | Not implemented | 9 accounts have Domain Admin, but only 2 need it; the outside IT provider's account has full admin rights (F-04). | POAM-04 |
+| 3.1.19 | Encrypt CUI on mobile devices | Partially implemented | BitLocker is on for 37 of 48 laptops. The 11 without it include Operations laptops that may hold CUI, and no record shows which laptops hold CUI (F-08, F-19). | POAM-08 |
+| 3.1.20 | Control connections to external systems | Not implemented | Staff share CUI with Northstar through personal Dropbox accounts with no company approval (F-09). | POAM-09 |
+| 3.2.1 / 3.2.2 | Security awareness and role-based training | Partially implemented | Annual security training exists, but 63% of employees completed it, and only 7 of 25 CUI handlers completed the optional CUI module (F-11). | POAM-11 |
+| 3.3.1 | Create and keep audit logs | Partially implemented | Logs are created, but the domain controller keeps only about 30 days, so logs from the start of the September incident were already gone (F-14). | POAM-14 |
+| 3.3.5 | Correlate and review audit logs | Not implemented | No SIEM and no one assigned to review logs; the September email takeover was found by a customer's call, not an alert (F-14). | POAM-14 |
+| 3.4.1 | Baseline configurations and inventories | Partially implemented | Server and laptop inventories exist, but the laptop inventory doesn't show which laptops hold CUI, and end-of-support dates aren't tracked (F-06, F-19). | POAM-19, POAM-06 |
+| 3.5.3 | MFA for privileged accounts and network access | Not implemented | MFA is on for 7 of 69 enabled accounts; the outside IT provider's admin account and the VPN have no MFA (F-02). | POAM-02 |
+| 3.5.8 | Prohibit password reuse | Implemented (per policy) | Policy IT-004 blocks reuse of the last 5 passwords. The matching Active Directory setting should be confirmed | POAM-01 |
+| 3.6.1 | Incident handling capability | Not implemented | The incident response plan is from 2019, names a contact who left, and wasn't used in the September incident (F-12). | POAM-12 |
+| 3.6.2 | Track, document, and report incidents | Not implemented | The September incident wasn't checked for CUI access, and nothing was reported to DoD or Northstar (F-13). | POAM-13 |
+| 3.6.3 | Test the incident response capability | Not implemented | The plan has never been tested (F-12). | POAM-12 |
+| 3.8.9 | Protect backups that contain CUI | Partially implemented | FS01, APP01, and SQL01 back up nightly to BACKUP01, but backups have never been test-restored, sit in the same closet, have no offsite copy, and FS01's backup failed 3 times in October (F-10). | POAM-10 |
+| 3.9.2 | Protect CUI during and after personnel actions (terminations) | Not implemented | 4 of 9 former employees' accounts stayed active, and one laptop that may hold CUI was never returned (F-03). | POAM-03 |
+| 3.10.1 / 3.10.4 | Physical access and visitor logs | Implemented | Badge access, a locked front door, and a visitor log, confirmed by observation. Access to the server closet was not tested (open question). | None |
+| 3.12.2 | Plans of action to fix deficiencies | Not implemented | No POA&M or risk register existed before this assessment (F-18). | POAM-18 |
+| 3.12.4 | System Security Plan | Not implemented | No SSP existed before this assessment; this document is the first draft (F-17). | POAM-17 |
+| 3.13.1 | Monitor and protect the network boundary | Partially implemented | Firewall rules are reviewed quarterly by the outside IT provider, but the VPN is password-only and no one monitors logs (F-02, F-14). | POAM-02, POAM-14 |
+| 3.13.16 | Protect CUI at rest | Not implemented | 11 laptops are unencrypted, and CUI is stored in personal Dropbox accounts (F-08, F-09). | POAM-08, POAM-09 |
 | 3.14.1 | Fix system flaws on time | Partially implemented | Servers are patched monthly except FS01, which runs unsupported Windows Server 2012 R2; 9 of 48 laptops are more than 30 days behind, and 4 run unsupported Windows 10 (F-06, F-07). | POAM-06, POAM-07 |
 | 3.14.2 | Malicious code protection | Implemented | EDR is installed on all 48 laptops, and servers were confirmed in the EDR console. | None |
-
-> **Lesson from the example row:** a control can meet the *wording* of a requirement and still be weak. "Compliant" and "secure" aren't the same thing. Say both in the SSP, honestly.
-
-*Note: NIST SP 800-171 has 110 requirements. This draft covers the ones tested in this assessment. A complete SSP would address all 110.*
 
 ## 7. Approval
 | Role | Name | Signature / date |
