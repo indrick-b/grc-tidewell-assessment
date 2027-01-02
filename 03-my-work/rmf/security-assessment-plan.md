@@ -25,7 +25,7 @@ Each control is tested using one or more of the NIST SP 800-171A methods: **Exam
 | Personnel files (background checks) | 62 employees | 5 | Targeted + random selection across departments (including staff with CUI access) | Too large to inspect all 62 manually; 5 tests whether HR consistently runs and files background checks, especially for higher-risk roles |
 | Terminated employees (account removal) | 9 | All 9 | Full population | Small enough to check every one |
 | Laptops (encryption, patching, EDR) | 48 | All 48 | Full population, from the laptop inventory export | The export shows every laptop's status, so checking all of them is practical; the 4 Windows 10 laptops and CUI users' laptops get a closer look |
-| Backup jobs | 93 jobs (October 2026) | A 93 | Full population, from the backup job log export | Every job is in one export, so checking all 93 catches every failure; a small sample could miss FS01's 3 failures |
+| Backup jobs | 93 jobs (October 2026) | All 93 | Full population, from the backup job log export | Every job is in one export, so checking all 93 catches every failure; a small sample could miss FS01's 3 failures |
 | LedgerPoint users | 12 | All 12 | Full population | Small enough to check every user’s role, permissions, and active status—especially important given segregation-of-duties and terminated-user risks |
 
 ## 5. Evidence request list
