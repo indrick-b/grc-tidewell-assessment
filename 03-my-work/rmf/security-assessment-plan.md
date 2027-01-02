@@ -20,8 +20,6 @@ The 26 controls in [`../../02-framework/control-checklist.csv`](../../02-framewo
 Each control is tested using one or more of the NIST SP 800-171A methods: **Examine** (documents, settings, records), **Interview** (people who run the control), and **Test** (exercise the control and check the result). The method for each control is in the `test_method` column of the checklist.
 
 ## 4. Sampling
-*When there are too many items to check one by one, you check a sample. Fill in how you sampled for each of these. "All" is a fine answer when the population is small.*
-
 | Population | Size | Sample size | How chosen | Why |
 | --- | --- | --- | --- | --- |
 | Personnel files (background checks) | 62 employees | 5 | Targeted + random selection across departments (including staff with CUI access) | Too large to inspect all 62 manually; 5 tests whether HR consistently runs and files background checks, especially for higher-risk roles |
@@ -44,8 +42,9 @@ Evidence requested from Tidewell staff is tracked in [`../evidence-request-list.
 | --- | --- |
 | Oct 27–31 | Interviews |
 | Oct 31–Nov 4 | Evidence review and testing |
-| | Draft findings reviewed with control owners |
-| | SAR and executive summary delivered |
+| Nov 5–13 | Findings written |
+| Nov 16–20 | Draft findings reviewed with control owners |
+| Nov 30 | SAR and executive summary delivered |
 
 ## 8. Approval
 | Role | Name | Date |
