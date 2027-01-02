@@ -1,15 +1,13 @@
 # System Security Plan (SSP) — Tidewell CUI Environment
 
-> Practice document. Required by NIST SP 800-171 requirement 3.12.4 and requested by Northstar by February 1, 2027. Complete each section. Prompts in *italics* tell you what goes there.
-
 | Field | Value |
 | --- | --- |
 | System name | Tidewell CUI Environment |
 | Contract | Northstar Defense Services Subcontract NDS-2024-117 (DFARS 252.204-7012) |
-| Security category | *From your FIPS 199 worksheet* |
+| Security category | Moderate (C: Moderate, I: Moderate, A: Moderate) |
 | SSP version | 0.1 (draft) |
 | Prepared by | Indrick Bodkin, GRC Analyst |
-| Date | |
+| Date | 2026-12-18 |
 
 ## 1. System description
 Tidewell's CUI environment supports its work as a subcontractor to Northstar Defense Services, planning shipments of military equipment. It runs on an on-premises Active Directory domain, a file server (FS01), a backup server (BACKUP01), the dispatch application (APP01 and SQL01), Windows laptops, VPN access, and Microsoft 365, and it shares shipment data with the carrier partner RouteLine. About 25 employees in Government Programs and Operations handle CUI, supported by two IT staff and an outside IT provider, Bayside. The environment receives, stores, and sends CUI shipping manifests, mainly by Microsoft 365 email, on FS01, and on assigned laptops.
@@ -24,7 +22,6 @@ Tidewell's CUI environment supports its work as a subcontractor to Northstar Def
 | GRC / compliance | Indrick Bodkin, GRC Analyst | Maintains the SSP and POA&M |
 
 ## 3. Authorization boundary (what's "inside" the system)
-*List every place CUI is stored, processed, or sent. Use the interviews, the server and laptop inventories, the vendor list, and the share permissions. If CUI is somewhere it shouldn't be (for example, a personal account), list it anyway and mark it "unauthorized — see finding."*
 
 | Component | Type | Holds/sends CUI? | Notes |
 | --- | --- | --- | --- |
