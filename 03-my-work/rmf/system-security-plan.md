@@ -37,15 +37,35 @@ Tidewell's CUI environment supports its work as a subcontractor to Northstar Def
 | Bayside IT (msp_tech) | Outside provider | Access | Admin access to all systems (see F-15) |
 
 ## 4. Data flow diagram
-*This diagram uses Mermaid, which GitHub draws automatically. Add the missing arrows and boxes. Follow one manifest from the moment Northstar sends it to the moment it's deleted.*
-
 ```mermaid
 flowchart LR
-    N[Northstar Defense] -->|email with manifest| M[Microsoft 365 email]
-    M --> L[Employee laptops]
-    L --> F[FS01 GovPrograms share]
-    %% Add: Dropbox, RouteLine, APP01/SQL01, BACKUP01, Dana's inbox, personal accounts
+    N -->|email with manifest| M[Microsoft 365 email]
+    M --> GP[Government Programs inboxes]
+    M --> AP[Other inboxes, such as AP]
+    GP --> L[Some employee laptops]
+    GP --> F[FS01 GovPrograms share]
+    L --> F
+    L --> D[Personal Dropbox - UNAUTHORIZED, see F-09]
+    F --> APP[Dispatch app APP01/SQL01]
+    APP -->|shipment details| R[RouteLine carrier partner]
+    F -->|nightly backup| B[BACKUP01]
+    APP -->|nightly backup| B
+    D -->|files shared back| N
+    GP -->|email replies| N
 ```
+
+| Letters | Box it stands for |
+| --- | --- |
+| N | Northstar Defense |
+| M | Microsoft 365 email |
+| GP | Government Programs inboxes |
+| AP | Other inboxes, such as AP |
+| L | Some employee laptops (L for Laptops) |
+| F | FS01 GovPrograms share (F for File server) |
+| D | Personal Dropbox (D for Dropbox) |
+| APP | Dispatch app APP01/SQL01 |
+| R | RouteLine carrier partner |
+| B | BACKUP01 (B for Backup) |
 
 ## 5. Interconnections and outside services
 *Which vendors or outside systems touch CUI? (Hint: vendor list, Bayside questionnaire.) For each, is there a contract that requires them to protect CUI?*
