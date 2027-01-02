@@ -66,7 +66,7 @@ Red flags in this flow: manifests reach inboxes outside Government Programs, som
 | Personal Dropbox accounts | Staff share manifests with Northstar | Yes | No. No contract at all; unauthorized (see F-09) |
 
 ## 6. Requirement implementation statements
-*For each NIST SP 800-171 requirement, say what Tidewell does **today** and whether it is Implemented, Partially implemented, or Not implemented. If it's not implemented, point to the POA&M item. Never describe a plan as if it's already done.*
+Status as of the assessment date, November 2, 2026. Findings (F-xx) are in 03-my-work/findings.md; fixes are in 03-my-work/poam.csv.
 
 | Req | Requirement (short) | Status | How Tidewell meets it today | POA&M |
 | --- | --- | --- | --- | --- |
@@ -96,8 +96,12 @@ Red flags in this flow: manifests reach inboxes outside Government Programs, som
 | 3.14.1 | Fix system flaws on time | Partially implemented | Servers are patched monthly except FS01, which runs unsupported Windows Server 2012 R2; 9 of 48 laptops are more than 30 days behind, and 4 run unsupported Windows 10 (F-06, F-07). | POAM-06, POAM-07 |
 | 3.14.2 | Malicious code protection | Implemented | EDR is installed on all 48 laptops, and servers were confirmed in the EDR console. | None |
 
+Lesson from the example row: a control can meet the wording of a requirement and still be weak. "Compliant" and "secure" aren't the same thing. Say both in the SSP, honestly.
+
+Note: NIST SP 800-171 has 110 requirements. This draft covers the 25 tested in this assessment. A complete SSP would address all 110.
+
 ## 7. Approval
 | Role | Name | Signature / date |
 | --- | --- | --- |
-| System Owner | | |
-| Risk acceptance authority | | |
+| System Owner | Shauna Owens, Government Programs Manager | |
+| Risk acceptance authority | Marcus Hale, CEO | |
