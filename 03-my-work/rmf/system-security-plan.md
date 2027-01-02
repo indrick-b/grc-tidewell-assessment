@@ -71,30 +71,30 @@ Red flags in this flow: manifests reach inboxes outside Government Programs, som
 | Req | Requirement (short) | Status | How Tidewell meets it today | POA&M |
 | --- | --- | --- | --- | --- |
 | 3.5.7 | Enforce minimum password complexity | Implemented (change planned) | Active Directory enforces policy IT-004: an 8-character minimum with upper case, lower case, number, and symbol. This meets the wording of 3.5.7, but it does not follow current NIST guidance (SP 800-63B-4), which favors length and a banned-password list over composition rules. Tidewell plans a 15-character minimum and a banned-password list (POAM-01) and will confirm with Northstar that the new approach satisfies 3.5.7. | POAM-01 |
-| 3.1.1 | Limit system access to authorized users | | | POAM-03,  POAM-21 |
-| 3.1.2 | Limit users to the transactions and functions they're allowed | | | POAM-21 |
-| 3.1.4 | Separate duties of individuals | | | POAM-04 |
-| 3.1.5 | Least privilege, including for privileged accounts | | | POAM-04 |
-| 3.1.19 | Encrypt CUI on mobile devices | | | POAM-08 |
-| 3.1.20 | Control connections to external systems | | | POAM-09 |
-| 3.2.1 / 3.2.2 | Security awareness and role-based training | | | POAM-11 |
-| 3.3.1 | Create and keep audit logs | | | POAM-14 |
-| 3.3.5 | Correlate and review audit logs | | | POAM-14 |
-| 3.4.1 | Baseline configurations and inventories | | | POAM-19, POAM-06 |
-| 3.5.3 | MFA for privileged accounts and network access | | | POAM-02 |
-| 3.5.8 | Prohibit password reuse | | | POAM-01 |
-| 3.6.1 | Incident handling capability | | | POAM-12 |
-| 3.6.2 | Track, document, and report incidents | | | POAM-13 |
-| 3.6.3 | Test the incident response capability | | | POAM-12 |
-| 3.8.9 | Protect backups that contain CUI | | | POAM-10 |
-| 3.9.2 | Protect CUI during and after personnel actions (terminations) | | | POAM-03 |
-| 3.10.1 / 3.10.4 | Physical access and visitor logs | | | None |
-| 3.12.2 | Plans of action to fix deficiencies | | | POAM-18 |
-| 3.12.4 | System Security Plan | | | POAM-17 |
-| 3.13.1 | Monitor and protect the network boundary | | | POAM-02, POAM-14 |
-| 3.13.16 | Protect CUI at rest | | | POAM-08, POAM-09 |
-| 3.14.1 | Fix system flaws on time | | | POAM-06, POAM-07 |
-| 3.14.2 | Malicious code protection | | | None |
+| 3.1.1 | Limit system access to authorized users | Not implemented | | POAM-03,  POAM-21 |
+| 3.1.2 | Limit users to the transactions and functions they're allowed | Not implemented | | POAM-21 |
+| 3.1.4 | Separate duties of individuals | Not implemented | | POAM-04 |
+| 3.1.5 | Least privilege, including for privileged accounts | Not implemented | | POAM-04 |
+| 3.1.19 | Encrypt CUI on mobile devices | Partially implemented | | POAM-08 |
+| 3.1.20 | Control connections to external systems | Not implemented | | POAM-09 |
+| 3.2.1 / 3.2.2 | Security awareness and role-based training | Partially implemented | | POAM-11 |
+| 3.3.1 | Create and keep audit logs | Partially implemented | | POAM-14 |
+| 3.3.5 | Correlate and review audit logs | Not implemented | | POAM-14 |
+| 3.4.1 | Baseline configurations and inventories | Partially implemented | | POAM-19, POAM-06 |
+| 3.5.3 | MFA for privileged accounts and network access | Not implemented | | POAM-02 |
+| 3.5.8 | Prohibit password reuse | Implemented (per policy) | | POAM-01 |
+| 3.6.1 | Incident handling capability | Not implemented | | POAM-12 |
+| 3.6.2 | Track, document, and report incidents | Not implemented | | POAM-13 |
+| 3.6.3 | Test the incident response capability | Not implemented | | POAM-12 |
+| 3.8.9 | Protect backups that contain CUI | Partially implemented | | POAM-10 |
+| 3.9.2 | Protect CUI during and after personnel actions (terminations) | Not implemented | | POAM-03 |
+| 3.10.1 / 3.10.4 | Physical access and visitor logs | Implemented | | None |
+| 3.12.2 | Plans of action to fix deficiencies | Not implemented | | POAM-18 |
+| 3.12.4 | System Security Plan | Not implemented | | POAM-17 |
+| 3.13.1 | Monitor and protect the network boundary | Partially implemented | | POAM-02, POAM-14 |
+| 3.13.16 | Protect CUI at rest | Not implemented | | POAM-08, POAM-09 |
+| 3.14.1 | Fix system flaws on time | Partially implemented | Servers are patched monthly except FS01, which runs unsupported Windows Server 2012 R2; 9 of 48 laptops are more than 30 days behind, and 4 run unsupported Windows 10 (F-06, F-07). | POAM-06, POAM-07 |
+| 3.14.2 | Malicious code protection | Implemented | EDR is installed on all 48 laptops, and servers were confirmed in the EDR console. | None |
 
 > **Lesson from the example row:** a control can meet the *wording* of a requirement and still be weak. "Compliant" and "secure" aren't the same thing. Say both in the SSP, honestly.
 
