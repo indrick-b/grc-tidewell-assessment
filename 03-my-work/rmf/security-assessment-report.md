@@ -70,5 +70,10 @@ Full write-ups are in [`../findings.md`](../findings.md).
 *In the federal world, this section helps the Authorizing Official decide whether to grant an Authority to Operate (ATO). At Tidewell, it's the recommendation to the CEO on whether the CUI environment's risk is acceptable as-is, acceptable with a POA&M, or not acceptable until certain fixes are made. Pick one and explain why in 3–5 sentences.*
 
 - [ ] Acceptable as-is
-- [ ] Acceptable with the POA&M, with these conditions:
+- [x] Acceptable with the POA&M, with these conditions:
+   1. All former employees' accounts disabled, in every system, by 2026-11-02 (POAM-03)
+   2. The September email logs checked for CUI access, with a report to DoD and Northstar if required, by 2026-11-13 (POAM-13)
+   3. MFA on all admin accounts, including the outside IT provider's, by 2026-11-02, and on the VPN by 2026-11-06 (POAM-02)
+   4. Access to the CUI folder limited to authorized staff by 2026-11-06 (POAM-21)
+   5. CUI moved out of personal Dropbox accounts by 2026-11-27 (POAM-09)
 - [ ] Not acceptable until these items are fixed:
