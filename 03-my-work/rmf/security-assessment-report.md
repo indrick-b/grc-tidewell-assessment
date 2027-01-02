@@ -1,7 +1,4 @@
 # Security Assessment Report (SAR) — Tidewell CUI Environment
-
-> Practice document. The SAR is written **after** testing. It says what was found. The executive summary is the one-page version for leadership; this is the full version for Northstar, auditors, and the IT team.
-
 | Field | Value |
 | --- | --- |
 | Assessment | See [`security-assessment-plan.md`](security-assessment-plan.md) |
@@ -67,8 +64,6 @@ Full write-ups are in [`../findings.md`](../findings.md).
 **Important:** Because a valid SPRS score cannot be submitted without an approved System Security Plan (3.12.4), Tidewell must finalize its SSP before February 1 to meet the deadline with a compliant filing. Any score calculated from only the tested controls must be labeled as an estimate because the remaining untested NIST SP 800-171 requirements could deduct additional points once assessed.
 
 ## 6. Recommendation to the risk acceptance authority
-*In the federal world, this section helps the Authorizing Official decide whether to grant an Authority to Operate (ATO). At Tidewell, it's the recommendation to the CEO on whether the CUI environment's risk is acceptable as-is, acceptable with a POA&M, or not acceptable until certain fixes are made. Pick one and explain why in 3–5 sentences.*
-
 - [ ] Acceptable as-is
 - [x] Acceptable with the POA&M, with these conditions:
    1. All former employees' accounts disabled, in every system, by 2026-11-02 (POAM-03)
@@ -77,3 +72,5 @@ Full write-ups are in [`../findings.md`](../findings.md).
    4. Access to the CUI folder limited to authorized staff by 2026-11-06 (POAM-21)
    5. CUI moved out of personal Dropbox accounts by 2026-11-27 (POAM-09)
 - [ ] Not acceptable until these items are fixed:
+
+The CUI environment can keep operating only if these five conditions are met on time. Former employees' accounts, missing MFA, an open CUI folder, and CUI in personal Dropbox accounts create an immediate risk of unauthorized access, and the September incident may already require a federal report. Stopping the environment would halt the Northstar contract, so the safer path is to close these gaps first and track the rest, like replacing FS01, through the POA&M. With an estimated SPRS score of 31, the SSP must also be finished and approved before February 1. If any condition is missed, this recommendation should be revisited.
