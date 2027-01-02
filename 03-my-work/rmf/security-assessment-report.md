@@ -58,17 +58,13 @@ Full write-ups are in [`../findings.md`](../findings.md).
 | 2026-11-02 | The September incident was never checked for CUI access, and the DFARS 72-hour reporting deadline had passed (F-13) | CFO and IT Manager, for the CEO | Recommended checking the email logs for CUI access right away and getting legal advice on reporting to DoD and Northstar |
 
 ## 5. SPRS score estimate (NIST SP 800-171 DoD Assessment Methodology)
-*How the score works: every company starts at **110**. For each requirement that is **not** fully implemented, you subtract its weight (5, 3, or 1 point) from the DoD Assessment Methodology. The score can go below zero (the lowest possible is -203).*
-
-*Use the SPRS Calculator sheet in [`../Tidewell-GRC-Workbook.xlsx`](../Tidewell-GRC-Workbook.xlsx). Look up each weight in the DoD Assessment Methodology (version 1.2.1) and record your source.*
-
 | Item | Value |
 | --- | --- |
 | Starting score | 110 |
 | Points subtracted (tested requirements only) | 79 |
 | Estimated score | 31 |
 
-**Important:** *An SPRS score can only be submitted once an SSP exists (requirement 3.12.4). Explain in one or two sentences what that means for Tidewell's February 1 deadline, and why a partial estimate must be labeled as an estimate.*
+**Important:** Because a valid SPRS score cannot be submitted without an approved System Security Plan (3.12.4), Tidewell must finalize its SSP before February 1 to meet the deadline with a compliant filing. Any score calculated from only the tested controls must be labeled as an estimate because the remaining untested NIST SP 800-171 requirements could deduct additional points once assessed.
 
 ## 6. Recommendation to the risk acceptance authority
 *In the federal world, this section helps the Authorizing Official decide whether to grant an Authority to Operate (ATO). At Tidewell, it's the recommendation to the CEO on whether the CUI environment's risk is acceptable as-is, acceptable with a POA&M, or not acceptable until certain fixes are made. Pick one and explain why in 3–5 sentences.*
