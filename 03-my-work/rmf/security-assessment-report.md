@@ -6,15 +6,15 @@
 | --- | --- |
 | Assessment | See [`security-assessment-plan.md`](security-assessment-plan.md) |
 | Assessment date | November 2, 2026 |
-| Report date | |
+| Report date | 2026-11-30 |
 | Assessor | Indrick Bodkin, GRC Analyst |
 
 ## 1. Summary of results
 | Result | Number of controls |
 | --- | --- |
-| Met | |
-| Partially met | |
-| Not met | |
+| Met | 4 |
+| Partially met | 1 |
+| Not met | 21 |
 | **Total tested** | **26** |
 
 ## 2. Results by control
@@ -23,7 +23,31 @@
 | Control | Requirement (short) | Status | Finding | Risk rating |
 | --- | --- | --- | --- | --- |
 | TW-01 | Password policy follows current NIST guidance | Not met | F-01 | Medium |
-| TW-02 | | | | |
+| TW-02 | MFA is required for all users on email, remote access (VPN), and admin accounts | Not met | F-02 | High |
+| TW-03 | Accounts are disabled promptly when people leave, and company equipment is returned | Not met | F-03 | High |
+| TW-04 | Admin rights are limited to people who need them; every admin uses their own named account (no shared accounts) | Not met | F-04 | High |
+| TW-05 | User access is reviewed at least once a year | Not met | F-05 |  Medium |
+| TW-06 | | Not met | F-06 | High |
+| TW-07 | | Partially met | F-07 | Medium |
+| TW-08 | | Not met | F-08 | High |
+| TW-09 | | Not met | F-09 | High |
+| TW-10 | | Not met | F-10 | High |
+| TW-11 | | Not met | F-11 | High |
+| TW-12 | | Not met | F-12 | High |
+| TW-13 | | Not met | F-13 | High |
+| TW-14 | | Not met | F-14 | High |
+| TW-15 | | Not met | F-15 | High |
+| TW-16 | | Not met | F-16 | High |
+| TW-17 | | Not met | F-17 | High |
+| TW-18 | | Not met | F-18 | High |
+| TW-19 | | Not met | F-19 | High |
+| TW-20 | | Met  | | |
+| TW-21 | | Met  | | |
+| TW-22 | | Met  | | |
+| TW-23 | | Met  | | |
+| TW-24 | | Not met | F-20 | High |
+| TW-25 | | Not met | F-21 | High |
+| TW-26 | | Not met | F-22 | High |
 
 ## 3. Findings
 Full write-ups are in [`../findings.md`](../findings.md).
