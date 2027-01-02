@@ -39,7 +39,7 @@ Tidewell's CUI environment supports its work as a subcontractor to Northstar Def
 ## 4. Data flow diagram
 ```mermaid
 flowchart LR
-    N -->|email with manifest| M[Microsoft 365 email]
+    N[Northstar Defense] -->|email with manifest| M[Microsoft 365 email]
     M --> GP[Government Programs inboxes]
     M --> AP[Other inboxes, such as AP]
     GP --> L[Some employee laptops]
@@ -54,18 +54,7 @@ flowchart LR
     GP -->|email replies| N
 ```
 
-| Letters | Box it stands for |
-| --- | --- |
-| N | Northstar Defense |
-| M | Microsoft 365 email |
-| GP | Government Programs inboxes |
-| AP | Other inboxes, such as AP |
-| L | Some employee laptops (L for Laptops) |
-| F | FS01 GovPrograms share (F for File server) |
-| D | Personal Dropbox (D for Dropbox) |
-| APP | Dispatch app APP01/SQL01 |
-| R | RouteLine carrier partner |
-| B | BACKUP01 (B for Backup) |
+Red flags in this flow: manifests reach inboxes outside Government Programs, some laptops (not all identified), and personal Dropbox accounts used to share files back to Northstar (see F-09, F-19).
 
 ## 5. Interconnections and outside services
 *Which vendors or outside systems touch CUI? (Hint: vendor list, Bayside questionnaire.) For each, is there a contract that requires them to protect CUI?*
