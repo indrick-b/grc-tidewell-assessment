@@ -65,8 +65,8 @@ Full write-ups are in [`../findings.md`](../findings.md).
 | Item | Value |
 | --- | --- |
 | Starting score | 110 |
-| Points subtracted (tested requirements only) | 74 |
-| Estimated score | 36 |
+| Points subtracted (tested requirements only) | 79 |
+| Estimated score | 31 |
 
 **Important:** *An SPRS score can only be submitted once an SSP exists (requirement 3.12.4). Explain in one or two sentences what that means for Tidewell's February 1 deadline, and why a partial estimate must be labeled as an estimate.*
 
