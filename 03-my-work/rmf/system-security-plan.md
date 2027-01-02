@@ -28,9 +28,16 @@ Tidewell's CUI environment supports its work as a subcontractor to Northstar Def
 
 | Component | Type | Holds/sends CUI? | Notes |
 | --- | --- | --- | --- |
-| FS01 (GovPrograms share) | Server | Yes | Windows Server 2012 R2 |
-| | | | |
-| | | | |
+| FS01 (GovPrograms share) | Server | Yes | Windows Server 2012 R2, unsupported (see F-06); all 77 accounts can read it (see F-21) |
+| BACKUP01 | Server | Yes | Nightly backups of FS01, SQL01, and APP01; same closet, no offsite copy (see F-10) |
+| APP01 and SQL01 (dispatch app) | Servers | Yes | Shipment schedules, including Northstar shipments |
+| Microsoft 365 email | Cloud service | Yes | Northstar sends manifests by email; manifests also found in inboxes outside Government Programs (see F-19) |
+| Employee laptops | Endpoints | Some | Unknown which; Operations and Government Programs staff may keep CUI; 11 of 48 unencrypted (see F-08, F-19) |
+| VPN | Remote access | Sends | Password-only, no MFA (see F-02) |
+| RouteLine | Outside service | Yes | Carrier partner that receives shipment data; SOC 2 report expired (see F-15) |
+| Personal Dropbox accounts | Outside service | Yes | Unauthorized — see F-09 |
+| Active Directory | Server | No | Controls access to the systems above |
+| Bayside IT (msp_tech) | Outside provider | Access | Admin access to all systems (see F-15) |
 
 ## 4. Data flow diagram
 *This diagram uses Mermaid, which GitHub draws automatically. Add the missing arrows and boxes. Follow one manifest from the moment Northstar sends it to the moment it's deleted.*
