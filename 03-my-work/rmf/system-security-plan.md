@@ -10,7 +10,7 @@
 | Date | 2026-12-18 |
 
 ## 1. System description
-Tidewell's CUI environment supports its work as a subcontractor to Northstar Defense Services, planning shipments of military equipment. It runs on an on-premises Active Directory domain, a file server (FS01), a backup server (BACKUP01), the dispatch application (APP01 and SQL01), Windows laptops, VPN access, and Microsoft 365, and it shares shipment data with the carrier partner RouteLine. About 25 employees in Government Programs and Operations handle CUI, supported by two IT staff and an outside IT provider, Bayside. The environment receives, stores, and sends CUI shipping manifests, mainly by Microsoft 365 email, on FS01, and on assigned laptops.
+Tidewell's CUI environment supports its work as a subcontractor to Northstar Defense Services, planning shipments of military equipment. It runs on an on-premises Active Directory domain, a file server (FS01), a backup server (BACKUP01), the dispatch application (APP01 and SQL01), Windows laptops, VPN access, and Microsoft 365, and it shares shipment data with the freight tracking service RouteLine. About 25 employees in Government Programs and Operations handle CUI, supported by two IT staff and an outside IT provider, Bayside. The environment receives, stores, and sends CUI shipping manifests, mainly by Microsoft 365 email, on FS01, and on assigned laptops.
 
 ## 2. Roles
 | Role | Name | Responsibility |
@@ -31,7 +31,7 @@ Tidewell's CUI environment supports its work as a subcontractor to Northstar Def
 | Microsoft 365 email | Cloud service | Yes | Northstar sends manifests by email; manifests also found in inboxes outside Government Programs (see F-19) |
 | Employee laptops | Endpoints | Some | Unknown which; Operations and Government Programs staff may keep CUI; 11 of 48 unencrypted (see F-08, F-19) |
 | VPN | Remote access | Sends | Password-only, no MFA (see F-02) |
-| RouteLine | Outside service | Yes | Carrier partner that receives shipment data; SOC 2 report expired (see F-15) |
+| RouteLine | Outside service | Yes | Freight tracking software that holds shipment data, including defense shipments; SOC 2 report expired (see F-15) |
 | Personal Dropbox accounts | Outside service | Yes | Unauthorized — see F-09 |
 | Active Directory | Server | No | Controls access to the systems above |
 | Bayside IT (msp_tech) | Outside provider | Access | Admin access to all systems (see F-15) |
@@ -47,7 +47,7 @@ flowchart LR
     L --> F
     L --> D[Personal Dropbox - UNAUTHORIZED, see F-09]
     F --> APP[Dispatch app APP01/SQL01]
-    APP -->|shipment details| R[RouteLine carrier partner]
+    APP -->|shipment details| R[RouteLine freight tracking]
     F -->|nightly backup| B[BACKUP01]
     APP -->|nightly backup| B
     D -->|files shared back| N
