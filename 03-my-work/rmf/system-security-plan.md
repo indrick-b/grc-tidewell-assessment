@@ -57,11 +57,13 @@ flowchart LR
 Red flags in this flow: manifests reach inboxes outside Government Programs, some laptops (not all identified), and personal Dropbox accounts used to share files back to Northstar (see F-09, F-19).
 
 ## 5. Interconnections and outside services
-*Which vendors or outside systems touch CUI? (Hint: vendor list, Bayside questionnaire.) For each, is there a contract that requires them to protect CUI?*
 
 | Vendor / system | What it does | Touches CUI? | DFARS 7012 flowed down in contract? |
 | --- | --- | --- | --- |
-| | | | |
+| Bayside IT Partners | Outside IT provider with Domain Admin and M365 Global Admin | Has access | No. Bayside said it would need to review DFARS 7012 with its attorney (questionnaire, Q12) |
+| RouteLine Software | Freight tracking service (cloud) | Yes: shipment data, including defense shipments | Unknown. Confirm the contract and that the service meets FedRAMP Moderate; SOC 2 expired 2024 |
+| Microsoft 365 | Email and file sharing (cloud) | Yes | Unknown. Confirm Tidewell's Microsoft 365 plan meets FedRAMP Moderate for CUI |
+| Personal Dropbox accounts | Staff share manifests with Northstar | Yes | No. No contract at all; unauthorized (see F-09) |
 
 ## 6. Requirement implementation statements
 *For each NIST SP 800-171 requirement, say what Tidewell does **today** and whether it is Implemented, Partially implemented, or Not implemented. If it's not implemented, point to the POA&M item. Never describe a plan as if it's already done.*
